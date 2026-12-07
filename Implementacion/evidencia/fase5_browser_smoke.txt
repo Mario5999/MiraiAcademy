@@ -1,5 +1,5 @@
-Ensayo browser MiraiAcademy — 2026-12-05T05:04:42.571Z
-Duración automatizada: 26.8 s (el guion hablado debe ensayarse por separado).
+Ensayo browser MiraiAcademy — 2026-12-07T17:58:06.881Z
+Duración automatizada: 25.5 s (el guion hablado debe ensayarse por separado).
 Administrador creó Tema oficial
 Administrador configuró PRERREQUISITO_DE
 Administrador asignó DOMINA_TEMA
@@ -18,16 +18,16 @@ Vistas: {
     "innerHeight": 1000,
     "scrollWidth": 1425,
     "bodyWidth": 1425,
-    "bodyHeight": 2575,
-    "title": "Hola, smoke-admin-ec9aa5"
+    "bodyHeight": 1127,
+    "title": "Hola, demo-admin"
   },
   "adminMobile": {
     "innerWidth": 390,
     "innerHeight": 844,
     "scrollWidth": 390,
     "bodyWidth": 390,
-    "bodyHeight": 3611,
-    "title": "Hola, smoke-admin-ec9aa5"
+    "bodyHeight": 1492,
+    "title": "Hola, demo-admin"
   },
   "teacherDesktop": {
     "innerWidth": 1440,
@@ -35,31 +35,31 @@ Vistas: {
     "scrollWidth": 1440,
     "bodyWidth": 1440,
     "bodyHeight": 930,
-    "title": "Hola, smoke-profesor-ec9aa5"
+    "title": "Hola, demo-profesor-elena"
   },
   "teacherNetwork": {
     "innerWidth": 1440,
     "innerHeight": 1000,
     "scrollWidth": 1425,
     "bodyWidth": 1425,
-    "bodyHeight": 1981,
-    "title": "Hola, smoke-profesor-ec9aa5"
+    "bodyHeight": 1212,
+    "title": "Hola, demo-profesor-elena"
   },
   "teacherNetworkDetail": {
     "innerWidth": 1440,
     "innerHeight": 1000,
     "scrollWidth": 1425,
     "bodyWidth": 1425,
-    "bodyHeight": 1981,
-    "title": "Hola, smoke-profesor-ec9aa5"
+    "bodyHeight": 1212,
+    "title": "Hola, demo-profesor-elena"
   },
   "teacherMobile": {
     "innerWidth": 390,
     "innerHeight": 844,
     "scrollWidth": 390,
     "bodyWidth": 390,
-    "bodyHeight": 2543,
-    "title": "Hola, smoke-profesor-ec9aa5"
+    "bodyHeight": 1688,
+    "title": "Hola, demo-profesor-elena"
   },
   "studentDesktop": {
     "innerWidth": 1440,
@@ -67,22 +67,22 @@ Vistas: {
     "scrollWidth": 1440,
     "bodyWidth": 1440,
     "bodyHeight": 741,
-    "title": "Hola, smoke-bruno-ec9aa5"
+    "title": "Hola, demo-estudiante-bruno"
   },
   "studentMobile": {
     "innerWidth": 390,
     "innerHeight": 844,
     "scrollWidth": 390,
     "bodyWidth": 390,
-    "bodyHeight": 887,
-    "title": "Hola, smoke-bruno-ec9aa5"
+    "bodyHeight": 933,
+    "title": "Hola, demo-estudiante-bruno"
   },
   "teacherFinalNetwork": {
     "innerWidth": 1440,
     "innerHeight": 1000,
     "scrollWidth": 1425,
     "bodyWidth": 1425,
-    "bodyHeight": 2237,
-    "title": "Hola, smoke-profesor-ec9aa5"
+    "bodyHeight": 1469,
+    "title": "Hola, demo-profesor-elena"
   }
 }

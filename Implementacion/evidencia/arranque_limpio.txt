@@ -1,0 +1,5 @@
+PASS isolated PostgreSQL, MongoDB and Neo4j started with new project-scoped volumes.
+PASS PostgreSQL initialized 12 tables and 3 roles; domain tables are empty.
+PASS MongoDB initialized three validated collections with no documents.
+PASS Neo4j accepted five identity constraints and starts without nodes.
+PASS isolated API started on alternate port and reports all three databases ready.

@@ -1,0 +1,25 @@
+﻿import fs from 'node:fs';
+import path from 'node:path';
+const root=process.cwd(),base='http://127.0.0.1:8000';
+const text=fs.readFileSync(path.join(root,'Implementacion/evidencia/demo_access.local.txt'),'utf8');
+function pair(prefix){const line=text.split(/\r?\n/).find(x=>x.startsWith(prefix));if(!line)throw Error(`Missing ${prefix}`);return line.slice(prefix.length).split(' | ')}
+const admin=pair('Administrador: '),teacher=text.split(/\r?\n/).find(x=>x.startsWith('Profesores: ')).slice('Profesores: '.length).split('; ')[0].split(' | '),student=pair('Estudiante 1: ');
+const target=(await (await fetch('http://127.0.0.1:9225/json/list')).json()).find(x=>x.type==='page'&&x.url.startsWith(base));if(!target)throw Error('Open MiraiAcademy in Edge CDP on port 9225 first.');
+const ws=new WebSocket(target.webSocketDebuggerUrl);await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j});let seq=0;const pending=new Map();
+ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&pending.has(m.id)){const p=pending.get(m.id);pending.delete(m.id);m.error?p.reject(Error(m.error.message)):p.resolve(m.result)}};
+function send(method,params={}){const id=++seq;return new Promise((r,j)=>{pending.set(id,{resolve:r,reject:j});ws.send(JSON.stringify({id,method,params}))})}
+async function evaluate(expression){const x=await send('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(x.exceptionDetails)throw Error(x.exceptionDetails.text);return x.result?.value}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function waitFor(expr){for(let i=0;i<100;i++){if(await evaluate(expr))return;await sleep(150)}throw Error(`Timeout ${expr}`)}
+async function login([email,password],role){await evaluate("(()=>{if(!document.querySelector('#workspace').hidden)document.querySelector('#logout').click();return true})()");await send('Page.navigate',{url:base+'/'});await waitFor("document.querySelector('#login-form')&&!document.querySelector('#welcome').hidden");await evaluate(`(()=>{const f=document.querySelector('#login-form');f.elements.correo.value=${JSON.stringify(email)};f.elements.password.value=${JSON.stringify(password)};f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));return true})()`);await waitFor(`!document.querySelector('#workspace').hidden&&document.querySelector('#role-label').textContent.toLowerCase().includes(${JSON.stringify(role)})`);await sleep(500)}
+async function tab(id){await evaluate(`document.querySelector('[data-tab="${id}"]').click()`);await sleep(700)}
+const out=path.join(root,'Implementacion/evidencia/fase5_capturas');fs.mkdirSync(out,{recursive:true});
+async function shot(name,width,height){await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});await sleep(250);const m=await evaluate('({innerWidth,scrollWidth:document.documentElement.scrollWidth,bodyWidth:document.body.scrollWidth,title:document.querySelector("#heading")?.textContent})');if(m.scrollWidth>width||m.bodyWidth>width)throw Error(`Horizontal overflow at ${name}: ${JSON.stringify(m)}`);const image=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});fs.writeFileSync(path.join(out,`${name}-${width}.png`),Buffer.from(image.data,'base64'));return m}
+async function get(endpoint){const token=await evaluate("localStorage.getItem('mirai_token')");const r=await fetch(base+endpoint,{headers:{Authorization:`Bearer ${token}`}});if(!r.ok)throw Error(`${endpoint}: ${r.status}`);return r.json()}
+await send('Page.enable');await send('Runtime.enable');await send('DOM.enable');const sizes={};
+await login(admin,'administrador');await tab('topics');sizes.adminDesktop=await shot('administrador-temas',1440,1000);sizes.adminMobile=await shot('administrador-temas',390,844);
+await login(teacher,'profesor');const courses=await get('/profesores/me/cursos');const course=courses.find(x=>x.nombre.includes('Laboratorio de Bases de Datos de Grafos'))||courses[0];if(!course)throw Error('No assigned demo course.');
+await tab('courses');sizes.teacherDesktop=await shot('profesor-cursos',1440,1000);await tab('review');await evaluate(`document.querySelector('[data-review="${course.curso_id}"]').click()`);await waitFor("document.querySelector('#review-area .grade-form')");await sleep(400);sizes.teacherNetwork=await shot('profesor-red',1440,1000);await evaluate('window.scrollTo(0,document.body.scrollHeight)');sizes.teacherNetworkDetail=await shot('profesor-red-detalle',1440,1000);sizes.teacherMobile=await shot('profesor-red',390,844);
+await login(student,'estudiante');await tab('recommend');sizes.studentDesktop=await shot('estudiante-recomendaciones',1440,1000);sizes.studentMobile=await shot('estudiante-recomendaciones',390,844);
+await send('Emulation.clearDeviceMetricsOverride');ws.close();
+const report={date:new Date().toISOString(),mode:'read-only capture of clean seeded demo data',screenshots:Object.keys(sizes),viewports:sizes};fs.writeFileSync(path.join(root,'Implementacion/evidencia/capturas_limpias.txt'),JSON.stringify(report,null,2)+'\n','utf8');console.log(JSON.stringify(report,null,2));

@@ -1,0 +1,16 @@
+{
+  "route": "POST /actividades/bfe8df5c-8ceb-49b1-aabc-0724392847a4/entregas",
+  "status": 201,
+  "integrated_models": [
+    "PostgreSQL authorization",
+    "MongoDB delivery",
+    "Neo4j COLABORO_CON"
+  ],
+  "metrics": {
+    "count": 20,
+    "mean_ms": 52.72,
+    "p50_ms": 52.9,
+    "p95_ms": 66.8,
+    "max_ms": 80.66
+  }
+}

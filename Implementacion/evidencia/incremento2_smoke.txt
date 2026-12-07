@@ -1,4 +1,4 @@
-Validacion segundo incremento — 2026-12-04T21:40:16-06:00 — run 2f2ba247102a
+Validacion segundo incremento — 2026-12-07T11:57:37-06:00 — run 43946a645ddc
 PASS archivo PDF: whitelist, metadata Mongo, persistencia y descarga autorizada.
 PASS rechazo de extension no permitida, MIME/contenido discordante y archivo >10 MB.
 PASS detalle de actividad persistido en Mongo y límite de ponderación 100% aplicado en PostgreSQL.

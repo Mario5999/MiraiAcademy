@@ -1,0 +1,61 @@
+Validación integral Mirai Academy — 2026-12-07T11:58:39-06:00
+Casos reportados: 53; aprobados: 53; fallidos: 0.
+PASS Fase 4/5/6 integration precondition: API and 3 databases ready
+PASS Fase 4: auth, projection and recovery / PASS /health: PostgreSQL, MongoDB y Neo4j saludables.
+PASS Fase 4: auth, projection and recovery / PASS seed SQL de administrador/profesor, login JWT y alta de tema.
+PASS Fase 4: auth, projection and recovery / PASS curso-tema e inscripci�n aparecen en Neo4j; ambos eventos Outbox est�n procesados.
+PASS Fase 4: auth, projection and recovery / PASS con Neo4j detenido: API devolvi� HTTP 200 y el evento maestro qued� pendiente.
+PASS Fase 4: auth, projection and recovery / PASS tras reiniciar Neo4j: worker recuper� el evento y cre� INSCRITO_EN.
+INFO Fase 4: auth, projection and recovery: 5 checks in 60.8s
+PASS Fase 4 increment 2: resources, grading and graph / PASS archivo PDF: whitelist, metadata Mongo, persistencia y descarga autorizada.
+PASS Fase 4 increment 2: resources, grading and graph / PASS rechazo de extension no permitida, MIME/contenido discordante y archivo >10 MB.
+PASS Fase 4 increment 2: resources, grading and graph / PASS detalle de actividad persistido en Mongo y l�mite de ponderaci�n 100% aplicado en PostgreSQL.
+PASS Fase 4 increment 2: resources, grading and graph / PASS entrega grupal, reintento idempotente COLABORO_CON (contador=1), nota comun y ajuste individual.
+PASS Fase 4 increment 2: resources, grading and graph / PASS consulta de red del curso/estudiante en Neo4j y metadata de calificaci�n reflejada en Mongo.
+PASS Fase 4 increment 2: resources, grading and graph / PASS intereses, especialidad docente, prerrequisito sin ciclos y recomendaciones por interes/prerrequisito.
+INFO Fase 4 increment 2: resources, grading and graph: 6 checks in 9.0s
+PASS Fase 4 border cases and compensation / PASS permisos negativos: estudiante no crea cursos ni califica; profesor ajeno no califica (403).
+PASS Fase 4 border cases and compensation / PASS fecha limite vencida: la API rechaza la entrega con HTTP 422.
+PASS Fase 4 border cases and compensation / PASS compensacion Mongo simulado: archivo escrito antes del fallo fue eliminado del disco.
+INFO Fase 4 border cases and compensation: 3 checks in 3.3s
+PASS Fase 5 browser end-to-end / Administrador creó Tema oficial
+PASS Fase 5 browser end-to-end / Administrador configuró PRERREQUISITO_DE
+PASS Fase 5 browser end-to-end / Administrador asignó DOMINA_TEMA
+PASS Fase 5 browser end-to-end / Administrador desactivó y reactivó cuenta demo
+PASS Fase 5 browser end-to-end / Profesor creo y publico un curso desde el formulario visual
+PASS Fase 5 browser end-to-end / Profesor subió PDF mediante formulario del navegador
+PASS Fase 5 browser end-to-end / Profesor creó y publicó Actividad desde la interfaz
+PASS Fase 5 browser end-to-end / Profesor calificó equipo y ajustó nota individual
+PASS Fase 5 browser end-to-end / Profesor abrió el panel de red de colaboración de Neo4j
+PASS Fase 5 browser end-to-end / Estudiante descargó PDF real con HTTP 200
+PASS Fase 5 browser end-to-end / Estudiante envió entrega grupal eligiendo coautores
+PASS Fase 5 browser end-to-end / La entrega recién enviada apareció como relación COLABORO_CON en la red del profesor
+INFO Fase 5 browser end-to-end: 12 checks in 25.6s
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 01/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 02/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 03/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 04/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 05/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 06/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 07/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 08/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 09/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 10/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 11/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 12/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 13/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 14/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 15/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 16/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 17/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 18/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 19/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 20/20
+PASS Fase 6 integrated three-model write latency / CHECK PASS all 20 deliveries verified in MongoDB and Neo4j collaboration evidence.
+INFO Fase 6 integrated three-model write latency: 21 checks in 3.9s
+PASS Clean-volume rebuild and isolated API readiness / CHECK PASS isolated PostgreSQL, MongoDB and Neo4j started with new project-scoped volumes.
+PASS Clean-volume rebuild and isolated API readiness / CHECK PASS PostgreSQL initialized 12 tables and 3 roles; domain tables are empty.
+PASS Clean-volume rebuild and isolated API readiness / CHECK PASS MongoDB initialized three validated collections with no documents.
+PASS Clean-volume rebuild and isolated API readiness / CHECK PASS Neo4j accepted five identity constraints and starts without nodes.
+PASS Clean-volume rebuild and isolated API readiness / CHECK PASS isolated API started on alternate port and reports all three databases ready.
+INFO Clean-volume rebuild and isolated API readiness: 5 checks in 28.4s

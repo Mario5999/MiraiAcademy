@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="MiraiAcademy Fases 4-6" tests="53" failures="0" errors="0" skipped="0" timestamp="2026-12-07T11:58:39.213331-06:00">
+  <testcase classname="MiraiAcademy" name="Fase 4/5/6 integration precondition: API and 3 databases ready" />
+  <testcase classname="MiraiAcademy" name="Fase 4: auth, projection and recovery / PASS /health: PostgreSQL, MongoDB y Neo4j saludables." />
+  <testcase classname="MiraiAcademy" name="Fase 4: auth, projection and recovery / PASS seed SQL de administrador/profesor, login JWT y alta de tema." />
+  <testcase classname="MiraiAcademy" name="Fase 4: auth, projection and recovery / PASS curso-tema e inscripci�n aparecen en Neo4j; ambos eventos Outbox est�n procesados." />
+  <testcase classname="MiraiAcademy" name="Fase 4: auth, projection and recovery / PASS con Neo4j detenido: API devolvi� HTTP 200 y el evento maestro qued� pendiente." />
+  <testcase classname="MiraiAcademy" name="Fase 4: auth, projection and recovery / PASS tras reiniciar Neo4j: worker recuper� el evento y cre� INSCRITO_EN." />
+  <testcase classname="MiraiAcademy" name="Fase 4 increment 2: resources, grading and graph / PASS archivo PDF: whitelist, metadata Mongo, persistencia y descarga autorizada." />
+  <testcase classname="MiraiAcademy" name="Fase 4 increment 2: resources, grading and graph / PASS rechazo de extension no permitida, MIME/contenido discordante y archivo &gt;10 MB." />
+  <testcase classname="MiraiAcademy" name="Fase 4 increment 2: resources, grading and graph / PASS detalle de actividad persistido en Mongo y l�mite de ponderaci�n 100% aplicado en PostgreSQL." />
+  <testcase classname="MiraiAcademy" name="Fase 4 increment 2: resources, grading and graph / PASS entrega grupal, reintento idempotente COLABORO_CON (contador=1), nota comun y ajuste individual." />
+  <testcase classname="MiraiAcademy" name="Fase 4 increment 2: resources, grading and graph / PASS consulta de red del curso/estudiante en Neo4j y metadata de calificaci�n reflejada en Mongo." />
+  <testcase classname="MiraiAcademy" name="Fase 4 increment 2: resources, grading and graph / PASS intereses, especialidad docente, prerrequisito sin ciclos y recomendaciones por interes/prerrequisito." />
+  <testcase classname="MiraiAcademy" name="Fase 4 border cases and compensation / PASS permisos negativos: estudiante no crea cursos ni califica; profesor ajeno no califica (403)." />
+  <testcase classname="MiraiAcademy" name="Fase 4 border cases and compensation / PASS fecha limite vencida: la API rechaza la entrega con HTTP 422." />
+  <testcase classname="MiraiAcademy" name="Fase 4 border cases and compensation / PASS compensacion Mongo simulado: archivo escrito antes del fallo fue eliminado del disco." />
+  <testcase classname="MiraiAcademy" name="Fase 5 browser end-to-end / Administrador creó Tema oficial" />
+  <testcase classname="MiraiAcademy" name="Fase 5 browser end-to-end / Administrador configuró PRERREQUISITO_DE" />
+  <testcase classname="MiraiAcademy" name="Fase 5 browser end-to-end / Administrador asignó DOMINA_TEMA" />
+  <testcase classname="MiraiAcademy" name="Fase 5 browser end-to-end / Administrador desactivó y reactivó cuenta demo" />
+  <testcase classname="MiraiAcademy" name="Fase 5 browser end-to-end / Profesor creo y publico un curso desde el formulario visual" />
+  <testcase classname="MiraiAcademy" name="Fase 5 browser end-to-end / Profesor subió PDF mediante formulario del navegador" />
+  <testcase classname="MiraiAcademy" name="Fase 5 browser end-to-end / Profesor creó y publicó Actividad desde la interfaz" />
+  <testcase classname="MiraiAcademy" name="Fase 5 browser end-to-end / Profesor calificó equipo y ajustó nota individual" />
+  <testcase classname="MiraiAcademy" name="Fase 5 browser end-to-end / Profesor abrió el panel de red de colaboración de Neo4j" />
+  <testcase classname="MiraiAcademy" name="Fase 5 browser end-to-end / Estudiante descargó PDF real con HTTP 200" />
+  <testcase classname="MiraiAcademy" name="Fase 5 browser end-to-end / Estudiante envió entrega grupal eligiendo coautores" />
+  <testcase classname="MiraiAcademy" name="Fase 5 browser end-to-end / La entrega recién enviada apareció como relación COLABORO_CON en la red del profesor" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 01/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 02/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 03/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 04/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 05/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 06/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 07/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 08/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 09/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 10/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 11/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 12/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 13/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 14/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 15/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 16/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 17/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 18/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 19/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS integrated delivery 20/20" />
+  <testcase classname="MiraiAcademy" name="Fase 6 integrated three-model write latency / CHECK PASS all 20 deliveries verified in MongoDB and Neo4j collaboration evidence." />
+  <testcase classname="MiraiAcademy" name="Clean-volume rebuild and isolated API readiness / CHECK PASS isolated PostgreSQL, MongoDB and Neo4j started with new project-scoped volumes." />
+  <testcase classname="MiraiAcademy" name="Clean-volume rebuild and isolated API readiness / CHECK PASS PostgreSQL initialized 12 tables and 3 roles; domain tables are empty." />
+  <testcase classname="MiraiAcademy" name="Clean-volume rebuild and isolated API readiness / CHECK PASS MongoDB initialized three validated collections with no documents." />
+  <testcase classname="MiraiAcademy" name="Clean-volume rebuild and isolated API readiness / CHECK PASS Neo4j accepted five identity constraints and starts without nodes." />
+  <testcase classname="MiraiAcademy" name="Clean-volume rebuild and isolated API readiness / CHECK PASS isolated API started on alternate port and reports all three databases ready." />
+</testsuite>

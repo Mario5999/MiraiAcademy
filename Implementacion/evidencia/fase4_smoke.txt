@@ -1,4 +1,4 @@
-Verificación Fase 4 — 2026-12-04T20:58:34-06:00 — run 9822d6e9ce31
+Verificación Fase 4 — 2026-12-07T11:56:29-06:00 — run 3423aff78656
 PASS /health: PostgreSQL, MongoDB y Neo4j saludables.
 PASS seed SQL de administrador/profesor, login JWT y alta de tema.
 PASS curso-tema e inscripción aparecen en Neo4j; ambos eventos Outbox están procesados.

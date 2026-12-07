@@ -4,9 +4,18 @@ Plataforma académica MVP con PostgreSQL, MongoDB y Neo4j, API FastAPI y una int
 
 ## Estado del proyecto
 
-Las Fases 0–7 están completadas según el plan de trabajo. El profesor aprobó formalmente la Fase 5 y el desarrollo técnico; la matriz de validación integral y sus límites están en [`Implementacion/evidencia/fase6_integral.txt`](Implementacion/evidencia/fase6_integral.txt). El recorrido de UI y las capturas están en `Implementacion/evidencia/fase5_browser_smoke.txt` y `Implementacion/evidencia/fase5_capturas/`.
+La suite integral de Fases 4-6 reportó 53/53 casos aprobados, incluida una escritura integrada entre PostgreSQL, MongoDB y Neo4j y una reconstrucción desde volúmenes limpios. El resultado JUnit está en `Implementacion/evidencia/validacion_integral.xml`; las métricas y capturas finales también se conservan en `Implementacion/evidencia/`. El profesor aprobó formalmente la Fase 5 y el desarrollo técnico.
 
 El informe consolidado para entrega está en [`Entregables/Informe_Final_MiraiAcademy.pdf`](Entregables/Informe_Final_MiraiAcademy.pdf). Su fuente HTML y el generador reproducible están en `Entregables/`.
+
+## Informe evaluado y commit de referencia
+
+- Repositorio: https://github.com/Mario5999/INGENIERIA-DE-DATOS
+- Commit base del checkout evaluado: `11f706b04ef53f04e0334695314b5a8ce6ec0688`
+- Informe: [`Entregables/Informe_Final_MiraiAcademy.pdf`](Entregables/Informe_Final_MiraiAcademy.pdf)
+- Suite consolidada: `backend/.venv/Scripts/python.exe Implementacion/evidencia/validar_integral.py` (API local activa; Edge con depuracion remota en el puerto 9225).
+
+Al terminar la suite, limpia sus datos de prueba y vuelve a ejecutar `limpiar_datos_locales.py --apply`, `seed_demo.py` y `capturar_ui_limpia.mjs`, en ese orden, para restaurar la muestra ficticia de las capturas.
 
 ## Inicio rápido en Windows
 
@@ -94,3 +103,4 @@ Los scripts `validar_fase4.py`, `validar_incremento2.py`, `validar_borde_fase4.p
 - La autenticación usa JWT Bearer, hash Argon2 y verificación de estado/rol desde SQL.
 
 Para el detalle de tablas, colecciones, constraints, límites de archivos, permisos y rutas consulta [`Implementacion/README.md`](Implementacion/README.md) y [`backend/README.md`](backend/README.md). El plan de fases está en [`Contexto/plan_trabajo_miraiacademy.md`](Contexto/plan_trabajo_miraiacademy.md).
+

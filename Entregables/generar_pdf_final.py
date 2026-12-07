@@ -71,7 +71,7 @@ h1{text-align:center;font-size:31pt;letter-spacing:1px;margin:4mm 0;color:#087e7
 <p class='univ'>UNIVERSIDAD POLITÉCNICA DE CHIAPAS</p><p class='tag'>Proyecto final · Bases de datos</p>
 <h1>MIRAI ACADEMY</h1><p class='subtitle'>Diseño, desarrollo e integración de tres modelos de bases de datos en una plataforma académica colaborativa</p>
 <div class='line'></div><p class='student'>Mario Alberto Velazquez Tovilla</p><p class='id'>Matrícula 243716</p>
-<table class='info'><tr><td>Materia</td><td>Base de datos en la nube</td></tr><tr><td>Grado y grupo</td><td>7.º “B”</td></tr><tr><td>Programa</td><td>Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital</td></tr><tr><td>Fecha</td><td>4 de diciembre de 2026</td></tr><tr><td>Lugar</td><td>Suchiapa, Chiapas</td></tr></table>
+<table class='info'><tr><td>Materia</td><td>Base de datos en la nube</td></tr><tr><td>Grado y grupo</td><td>7.º “B”</td></tr><tr><td>Programa</td><td>Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital</td></tr><tr><td>Fecha</td><td>7 de diciembre de 2026</td></tr><tr><td>Lugar</td><td>Suchiapa, Chiapas</td></tr></table>
 <div class='rule'></div><p class='footer'>ENTREGA FINAL · PROYECTO INTEGRADOR DE BASES DE DATOS</p></main></body></html>"""
 
 

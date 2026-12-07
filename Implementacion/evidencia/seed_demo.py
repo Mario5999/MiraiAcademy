@@ -1,107 +1,101 @@
-"""Carga datos de demostracion sin borrar bases ni volumenes existentes.
-
-Uso: backend/.venv/Scripts/python.exe Implementacion/evidencia/seed_demo.py
-Requiere los tres motores, la API en 127.0.0.1:8000 y backend/.venv.
-"""
+"""Create a clean, realistic local Mirai Academy dataset. Run after limpiar_datos_locales.py --apply."""
 from __future__ import annotations
-
-import json
-import secrets
+import json, secrets
 from pathlib import Path
 from uuid import uuid4
-
 from psycopg import connect
 from pwdlib import PasswordHash
-
 from app.core.config import get_settings
-from validar_fase4 import api, login, seed_staff
-from validar_incremento2 import assert_status, create_student, multipart
+from validar_fase4 import api, login
+from validar_incremento2 import assert_status, multipart
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT=Path(__file__).resolve().parents[2]
 
+def create_account(settings, role, email, first, last):
+    user_id=uuid4(); password=secrets.token_urlsafe(24)
+    password_hash=PasswordHash.recommended().hash(password)
+    with connect(settings.postgres_dsn.get_secret_value()) as db:
+        role_id=db.execute('SELECT rol_id FROM miraiacademy.rol WHERE nombre=%s',(role,)).fetchone()[0]
+        db.execute('INSERT INTO miraiacademy.usuario (usuario_id,rol_id,correo,password_hash) VALUES (%s,%s,%s,%s)',(user_id,role_id,email,password_hash))
+        if role=='Profesor': db.execute('INSERT INTO miraiacademy.profesor (usuario_id,nombre,apellido) VALUES (%s,%s,%s)',(user_id,first,last))
+        if role=='Estudiante': db.execute('INSERT INTO miraiacademy.estudiante (usuario_id,nombre,apellido) VALUES (%s,%s,%s)',(user_id,first,last))
+    return str(user_id),password
 
-def create_professor(settings, suffix: str) -> tuple[str, str]:
-    email, password, user_id = f"demo-profesor-{suffix}@example.com", secrets.token_urlsafe(20), uuid4()
-    with connect(settings.postgres_dsn.get_secret_value()) as connection:
-        role_id = connection.execute("SELECT rol_id FROM miraiacademy.rol WHERE nombre='Profesor'").fetchone()[0]
-        connection.execute(
-            "INSERT INTO miraiacademy.usuario (usuario_id,rol_id,correo,password_hash) VALUES (%s,%s,%s,%s)",
-            (user_id, role_id, email, PasswordHash.recommended().hash(password)),
-        )
-        connection.execute(
-            "INSERT INTO miraiacademy.profesor (usuario_id,nombre,apellido) VALUES (%s,%s,%s)",
-            (user_id, "Elena", "Montes"),
-        )
-    return email, password
+def check(code, payload, expected, label):
+    assert_status(code,expected,payload,label)
+    return payload
 
+def main():
+    settings=get_settings()
+    with connect(settings.postgres_dsn.get_secret_value()) as db:
+        if db.execute('SELECT count(*) FROM miraiacademy.usuario').fetchone()[0]:
+            raise RuntimeError('La base no está vacía. Limpia el dataset local antes de cargar la semilla.')
+    admin_id,admin_password=create_account(settings,'Administrador','demo-admin@miraiacademy.example.com','Coordinación','Académica')
+    prof1_id,prof1_password=create_account(settings,'Profesor','demo-profesor-elena@miraiacademy.example.com','Elena','Montes')
+    prof2_id,prof2_password=create_account(settings,'Profesor','demo-profesor-raul@miraiacademy.example.com','Raúl','Mendoza')
+    admin_token=login('demo-admin@miraiacademy.example.com',admin_password)
+    prof1_token=login('demo-profesor-elena@miraiacademy.example.com',prof1_password)
+    prof2_token=login('demo-profesor-raul@miraiacademy.example.com',prof2_password)
 
-def main() -> None:
-    settings = get_settings()
-    run_id = uuid4().hex[:6]
-    admin_email, admin_password, prof1_email, prof1_password = seed_staff(settings, run_id)
-    prof2_email, prof2_password = create_professor(settings, run_id)
-    admin_token = login(admin_email, admin_password)
-    prof1_token, prof2_token = login(prof1_email, prof1_password), login(prof2_email, prof2_password)
+    topics={}
+    for key,name,description in [
+        ('python','Fundamentos de Python','Variables, funciones y estructuras para resolver problemas.'),
+        ('graphs','Bases de datos de grafos','Modelado de nodos, relaciones y recorridos.'),
+        ('ai','Inteligencia artificial aplicada','Usos responsables de IA en actividades de aprendizaje.'),
+    ]:
+        topics[key]=check(*api('POST','/temas',{'nombre':name,'descripcion':description},token=admin_token),201,f'crear tema {name}')
+    for professor_id,ids in ((prof1_id,[topics['graphs']['tema_id']]),(prof2_id,[topics['ai']['tema_id']])):
+        check(*api('PUT',f'/profesores/{professor_id}/temas',{'tema_ids':ids},token=admin_token),200,'asignar especialidad')
+    check(*api('PUT',f"/temas/{topics['ai']['tema_id']}/prerrequisitos",{'prerrequisito_ids':[topics['python']['tema_id']]},token=admin_token),200,'definir prerrequisito')
 
-    topics = {}
-    for key, name in (("python", "Fundamentos de Python"), ("grafo", "Bases de datos de grafos"), ("ia", "Inteligencia artificial aplicada")):
-        code, item = api("POST", "/temas", {"nombre": f"{name} {run_id}", "descripcion": f"Tema oficial de demostracion: {name}."}, token=admin_token)
-        assert_status(code, 201, item, f"crear tema {name}")
-        topics[key] = item
-    for professor_id, ids in ((prof1_email, [topics["grafo"]["tema_id"]]), (prof2_email, [topics["ia"]["tema_id"]])):
-        users = api("GET", "/admin/usuarios", token=admin_token)[1]
-        user = next(row for row in users if row["correo"] == professor_id)
-        code, _ = api("PUT", f"/profesores/{user['usuario_id']}/temas", {"tema_ids": ids}, token=admin_token)
-        assert_status(code, 200, _, "asignar especialidad")
-    code, _ = api("PUT", f"/temas/{topics['python']['tema_id']}/prerrequisitos", {"prerrequisito_ids": []}, token=admin_token)
-    assert_status(code, 200, _, "inicializar tema base")
-    code, _ = api("PUT", f"/temas/{topics['ia']['tema_id']}/prerrequisitos", {"prerrequisito_ids": [topics['python']['tema_id']]}, token=admin_token)
-    assert_status(code, 200, _, "crear prerrequisito")
-
-    courses = []
-    for token, name, topic in ((prof1_token, "Laboratorio de Grafos", topics["grafo"]), (prof2_token, "IA para el Aula", topics["ia"])):
-        code, course = api("POST", "/cursos", {"nombre": f"{name} {run_id}", "descripcion": "Curso de demostracion de MiraiAcademy.", "tema_ids": [topic["tema_id"]]}, token=token)
-        assert_status(code, 201, course, "crear curso demo")
-        code, published = api("POST", f"/cursos/{course['curso_id']}/publicar", token=token)
-        assert_status(code, 200, published, "publicar curso demo")
-        code, material = multipart(f"/cursos/{course['curso_id']}/materiales", {"titulo": "Lectura inicial", "descripcion": "Recurso web de ejemplo", "url": "https://www.postgresql.org/docs/"}, token)
-        assert_status(code, 201, material, "crear material demo")
+    courses=[]
+    for token,name,description,topic in [
+        (prof1_token,'Laboratorio de Bases de Datos de Grafos','Diseño de un mapa de conocimiento académico y sus relaciones.',topics['graphs']),
+        (prof2_token,'Introducción a la IA Educativa','Aplicaciones de inteligencia artificial en contextos de aprendizaje.',topics['ai']),
+    ]:
+        course=check(*api('POST','/cursos',{'nombre':name,'descripcion':description,'tema_ids':[topic['tema_id']]},token=token),201,'crear curso')
+        check(*api('POST',f"/cursos/{course['curso_id']}/publicar",token=token),200,'publicar curso')
         courses.append(course)
+    guide=ROOT/'Guia_Proyecto_Final_Bases_Datos.pdf'
+    if not guide.is_file(): raise FileNotFoundError(guide)
+    material=check(*multipart(f"/cursos/{courses[0]['curso_id']}/materiales",{'titulo':'Guía del proyecto integrador','descripcion':'Criterios de modelado, implementación y validación.'},prof1_token,[('archivo',guide.name,'application/pdf',guide.read_bytes())]),201,'subir guía PDF')
+    check(*multipart(f"/cursos/{courses[1]['curso_id']}/materiales",{'titulo':'Documentación de PostgreSQL','descripcion':'Referencia oficial para el trabajo con SQL.','url':'https://www.postgresql.org/docs/'},prof2_token),201,'agregar referencia web')
 
-    students = []
-    for suffix in ("ana", "bruno", "camila", "diego"):
-        email, password, user, token = create_student(run_id, suffix)
-        students.append((email, password, user, token))
-        code, _ = api("POST", f"/cursos/{courses[0]['curso_id']}/inscribir", token=token)
-        assert_status(code, 200, _, "inscribir estudiante demo")
-    for course_topic in (topics["python"], topics["ia"]):
-        code, _ = api("PUT", "/estudiantes/me/intereses", {"tema_ids": [course_topic["tema_id"]]}, token=students[0][3])
-        assert_status(code, 200, _, "asignar intereses demo")
+    students=[]
+    for email,first,last in [
+        ('demo-estudiante-ana@miraiacademy.example.com','Ana','López'),('demo-estudiante-bruno@miraiacademy.example.com','Bruno','Méndez'),
+        ('demo-estudiante-camila@miraiacademy.example.com','Camila','Ruiz'),('demo-estudiante-diego@miraiacademy.example.com','Diego','Hernández')]:
+        password=secrets.token_urlsafe(24)
+        student=check(*api('POST','/auth/registro',{'correo':email,'password':password,'nombre':first,'apellido':last}),201,'registrar estudiante')
+        token=login(email,password)
+        check(*api('POST',f"/cursos/{courses[0]['curso_id']}/inscribir",token=token),200,'inscribir estudiante')
+        students.append({'email':email,'password':password,'id':student['usuario_id'],'token':token})
+    check(*api('PUT','/estudiantes/me/intereses',{'tema_ids':[topics['python']['tema_id'],topics['ai']['tema_id']]},token=students[0]['token']),200,'asignar intereses de Ana')
+    check(*api('PUT','/estudiantes/me/intereses',{'tema_ids':[topics['graphs']['tema_id']]},token=students[1]['token']),200,'asignar intereses de Bruno')
 
-    code, activity = api("POST", f"/cursos/{courses[0]['curso_id']}/actividades", {
-        "titulo": "Proyecto: mapa de conocimiento", "ponderacion": "30.00",
-        "instrucciones": "Construyan en equipo un peque?o mapa de conceptos y relaciones.",
-        "rubrica": [{"criterio": "Claridad del modelo", "maximo": 10}],
-    }, token=prof1_token)
-    assert_status(code, 201, activity, "crear actividad demo")
-    code, _ = api("POST", f"/actividades/{activity['actividad_id']}/publicar", token=prof1_token)
-    assert_status(code, 200, _, "publicar actividad demo")
-    delivery_fields = {"coautores": json.dumps([students[0][2]["usuario_id"], students[1][2]["usuario_id"]]), "contenido": "Propuesta de grafo de conocimiento sobre aprendizaje colaborativo."}
-    code, delivery = multipart(f"/actividades/{activity['actividad_id']}/entregas", delivery_fields, students[0][3])
-    assert_status(code, 201, delivery, "entrega demo en equipo")
+    activity=check(*api('POST',f"/cursos/{courses[0]['curso_id']}/actividades",{
+        'titulo':'Proyecto: mapa de conocimiento académico','ponderacion':'30.00',
+        'instrucciones':'Construyan en equipo un mapa de conceptos y relaciones de un tema de estudio.',
+        'rubrica':[{'criterio':'Claridad del modelo','maximo':10},{'criterio':'Justificación de relaciones','maximo':10}],
+    },token=prof1_token),201,'crear actividad grupal')
+    check(*api('POST',f"/actividades/{activity['actividad_id']}/publicar",token=prof1_token),200,'publicar actividad')
+    authors=[students[0]['id'],students[1]['id']]
+    delivery=check(*multipart(f"/actividades/{activity['actividad_id']}/entregas",{
+        'coautores':json.dumps(authors),'contenido':'Mapa inicial: estudiantes, temas y cursos relacionados mediante intereses y colaboraciones.'
+    },students[0]['token']),201,'crear entrega grupal')
+    check(*api('POST',f"/entregas/{delivery['entrega_id']}/calificar",{'nota':'9.25','observaciones':'Relaciones claras y bien justificadas.'},token=prof1_token),200,'calificar equipo')
+    check(*api('PATCH',f"/entregas/{delivery['entrega_id']}/calificaciones/{students[1]['id']}",{'nota':'8.75','observaciones':'Ampliar la explicación del segundo recorrido.'},token=prof1_token),200,'ajustar nota individual')
 
-    credentials = [
-        "MiraiAcademy ? accesos locales de demostracion",
-        "No subir este archivo a Git ni reutilizar estas cuentas fuera del entorno local.",
-        f"Administrador: {admin_email} | {admin_password}",
-        f"Profesores: {prof1_email} | {prof1_password}; {prof2_email} | {prof2_password}",
-        *[f"Estudiante {index+1}: {email} | {password}" for index, (email, password, _, _) in enumerate(students)],
-        "Datos creados en PostgreSQL, MongoDB y Neo4j. El script es aditivo; no borra bases ni volumenes.",
+    credentials=[
+        'Mirai Academy | Cuentas locales de demostración',
+        'Datos ficticios para uso local. No reutilizar ni publicar contraseñas.',
+        f'Administrador: demo-admin@miraiacademy.example.com | {admin_password}',
+        f'Profesores: demo-profesor-elena@miraiacademy.example.com | {prof1_password}; demo-profesor-raul@miraiacademy.example.com | {prof2_password}',
+        *[f'Estudiante {i+1}: {s["email"]} | {s["password"]}' for i,s in enumerate(students)],
+        f"Curso de grafos: {courses[0]['curso_id']}",f"Actividad grupal: {activity['actividad_id']}",f"Entrega de Ana y Bruno: {delivery['entrega_id']}",
+        f"Guía cargada: {material['_id']}",
     ]
-    output = ROOT / "Implementacion" / "evidencia" / "demo_access.local.txt"
-    output.write_text("\n".join(credentials) + "\n", encoding="utf-8")
-    print(json.dumps({"estado": "ok", "temas": len(topics), "cursos": len(courses), "estudiantes": len(students), "entrega_grupal": delivery["entrega_id"], "accesos_locales": str(output.relative_to(ROOT))}, ensure_ascii=False, indent=2))
+    (ROOT/'Implementacion/evidencia/demo_access.local.txt').write_text('\n'.join(credentials)+'\n',encoding='utf-8')
+    print(json.dumps({'status':'ok','topics':3,'courses':2,'students':4,'group_delivery':delivery['entrega_id'],'grade':'9.25; Bruno adjusted to 8.75','downloadable_material':guide.name,'credentials_file':'Implementacion/evidencia/demo_access.local.txt'},ensure_ascii=False,indent=2))
 
-
-if __name__ == "__main__":
-    main()
+if __name__=='__main__': main()

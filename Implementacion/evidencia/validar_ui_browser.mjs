@@ -50,7 +50,7 @@ await clickTab('topics');const mobileAdmin=await viewport(390,844,'administrador
 await login(profCred,'profesor');
 const profToken=await ev("localStorage.getItem('mirai_token')");
 const profCourses=await api('GET','/profesores/me/cursos',profToken);
-const demoCourse=profCourses.find(c=>c.nombre.includes('Laboratorio de Grafos'))||profCourses[0];
+const demoCourse=profCourses.find(c=>c.nombre.includes('Laboratorio de Bases de Datos de Grafos'))||profCourses.find(c=>c.nombre.includes('Laboratorio de Grafos'))||profCourses[0];
 assert(demoCourse,'Seed course for professor exists');
 await clickTab('courses');
 const teacherDesktop=await viewport(1440,1000,'profesor-cursos');
