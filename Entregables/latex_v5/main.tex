@@ -1,0 +1,33 @@
+\documentclass[12pt,oneside]{article}
+\newif\ifinforme\informetrue
+\setcounter{tocdepth}{1}
+\input{preambulo}
+\begin{document}
+\begin{titlepage}\centering\thispagestyle{empty}
+\includegraphics[width=.72\textwidth]{figuras/logo_upchiapas.png}\\[1.4cm]
+{\Large Universidad Politécnica de Chiapas\par}\vspace{.45cm}
+{\large Ingeniería en Tecnologías de la Información e Innovación Digital\par}\vspace{1.8cm}
+{\LARGE\bfseries Mirai Academy\par}\vspace{.5cm}
+{\large Plataforma académica con persistencia pol\'iglota e integración de PostgreSQL, MongoDB y Neo4j\par}\vspace{1.1cm}
+{\large Proyecto integrador\par}\vspace{1.2cm}
+\begin{tabular}{rl}
+\textbf{Estudiante:} & Mario Alberto Velazquez Tovilla\\
+\textbf{Matrícula:} & 243716\\
+\textbf{Profesor:} & Horacio Irán Solís Cisneros\\
+\textbf{Materia:} & Bases de Datos en la Nube\\
+\textbf{Grupo y período:} & 7B -- 2026.C3\\
+\end{tabular}\\[1.6cm]
+{\large INFORME TÉCNICO DEL PROYECTO INTEGRADOR\par}\vspace{.5cm}
+Suchiapa, Chiapas, México -- 7 de diciembre de 2026\\[.5cm]
+\href{https://github.com/Mario5999/INGENIERIA-DE-DATOS}{Repositorio Git del proyecto}
+\end{titlepage}
+\input{secciones/resumen}\clearpage\tableofcontents\clearpage
+\input{secciones/01_propuesta}\FloatBarrier\input{secciones/02_modelado}\FloatBarrier\input{secciones/03_arquitectura}\FloatBarrier
+\input{secciones/04_implementacion}\FloatBarrier\input{secciones/05_consultas}\FloatBarrier\input{secciones/06_api}\FloatBarrier
+\input{secciones/07_integracion}\FloatBarrier\input{secciones/08_pruebas_despliegue}\FloatBarrier\input{secciones/09_conclusiones}\FloatBarrier
+\input{secciones/anexo_a_trazabilidad}\FloatBarrier
+\input{secciones/anexo_b_ejecucion}\FloatBarrier
+\input{secciones/anexo_c_consultas}\FloatBarrier
+\clearpage
+\printbibliography[heading=bibintoc,title={Referencias bibliográficas}]
+\end{document}

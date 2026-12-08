@@ -1,0 +1,162 @@
+2026-12-07 14:32:32,771-0600 INFO  miktex - this is One MiKTeX Utility 1.11 (MiKTeX 25.12)
+2026-12-07 14:32:32,772-0600 INFO  miktex - this process (21816) started by xelatex in directory C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\Entregables\latex_v4 with command line: miktex fontmaps configure
+2026-12-07 14:32:32,775-0600 FATAL miktex - empty configuration
+2026-12-07 14:32:32,946-0600 INFO  miktex - this process (21816) finishes with exit code 1
+2026-12-07 14:32:43,791-0600 INFO  miktex - this is One MiKTeX Utility 1.11 (MiKTeX 25.12)
+2026-12-07 14:32:43,791-0600 INFO  miktex - this process (17040) started by xelatex in directory C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\Entregables\latex_v4 with command line: miktex fontmaps configure
+2026-12-07 14:32:43,795-0600 FATAL miktex - empty configuration
+2026-12-07 14:32:43,860-0600 INFO  miktex - this process (17040) finishes with exit code 1
+2026-12-07 14:32:44,209-0600 INFO  miktex - this is One MiKTeX Utility 1.11 (MiKTeX 25.12)
+2026-12-07 14:32:44,209-0600 INFO  miktex - this process (22252) started by xelatex in directory C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\Entregables\latex_v4 with command line: miktex --disable-installer formats build xelatex --engine xetex
+2026-12-07 14:32:44,213-0600 INFO  miktex - Building format 'xelatex' with engine 'xetex'...
+2026-12-07 14:32:44,215-0600 INFO  miktex.core - start process: miktex-makefmt.exe --engine=xetex --dest-name=xelatex --no-dump xelatex.ini --miktex-disable-maintenance --miktex-disable-diagnose
+2026-12-07 14:32:52,871-0600 INFO  miktex - this is One MiKTeX Utility 1.11 (MiKTeX 25.12)
+2026-12-07 14:32:52,871-0600 INFO  miktex - this process (25396) started by miktex-makefmt in directory C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\Entregables\latex_v4 with command line: miktex fontmaps configure
+2026-12-07 14:32:52,874-0600 FATAL miktex - empty configuration
+2026-12-07 14:32:52,946-0600 INFO  miktex - this process (25396) finishes with exit code 1
+2026-12-07 14:32:53,815-0600 ERROR miktex - sub-process error output has been saved to 'C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\.tex-state\data\miktex\log\miktex-makefmt_2026-12-07-143253.out'
+2026-12-07 14:32:53,817-0600 FATAL miktex - The executed process did not succeed.
+2026-12-07 14:32:53,817-0600 FATAL miktex - Info: fileName="C:\Users\capit\AppData\Local\Programs\MiKTeX\miktex\bin\x64\miktex-makefmt.exe", exitCode="1"
+2026-12-07 14:32:53,817-0600 FATAL miktex - Source: 
+2026-12-07 14:32:53,817-0600 FATAL miktex - Line: 0
+2026-12-07 14:32:53,818-0600 INFO  miktex - this process (22252) finishes with exit code 1
+2026-12-07 14:33:26,619-0600 INFO  miktex - this is One MiKTeX Utility 1.11 (MiKTeX 25.12)
+2026-12-07 14:33:26,619-0600 INFO  miktex - this process (6880) started by powershell in directory C:\Users\capit\Desktop\Proyecto de Base de datos en la nube with command line: C:\Users\capit\AppData\Local\Programs\MiKTeX\miktex\bin\x64\miktex.exe packages update --repository=https://mirrors.ucr.ac.cr/CTAN/systems/win32/miktex/tm/packages/ "--package-id-file=C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\.tex-state\v4-tex-packages.txt"
+2026-12-07 14:33:27,381-0600 WARN  miktex.packagemanager - dependency problem: ms is required by _miktex-latex-packages
+2026-12-07 14:33:27,381-0600 WARN  miktex.packagemanager - dependency problem: showframe is required by _miktex-latex-packages
+2026-12-07 14:33:27,382-0600 WARN  miktex.packagemanager - dependency problem: thailatex is required by _miktex-latex-packages
+2026-12-07 14:33:27,384-0600 WARN  miktex.packagemanager - dependency problem: luxi is required by _miktex-fonts-type1
+2026-12-07 14:33:27,474-0600 INFO  miktex.packagemanager - searching for updateable packages
+2026-12-07 14:33:27,477-0600 INFO  miktex.packagemanager - going to download https://api2.miktex.org/repositories/251c4d55939984e1342b8b15d1e7fa6a
+2026-12-07 14:33:28,142-0600 INFO  miktex - downloading https://mirrors.ucr.ac.cr/CTAN/systems/win32/miktex/tm/packages/miktex-zzdb3-2.9.tar.lzma...
+2026-12-07 14:33:28,143-0600 INFO  miktex.packagemanager - going to download https://mirrors.ucr.ac.cr/CTAN/systems/win32/miktex/tm/packages/miktex-zzdb3-2.9.tar.lzma
+2026-12-07 14:33:29,393-0600 INFO  miktex - 2.08 MB, 13.31 Mbit/s
+2026-12-07 14:33:31,175-0600 INFO  miktex - updating package manifests ("C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\.tex-state\install\miktex/config\package-manifests.ini")...
+2026-12-07 14:33:32,508-0600 INFO  miktex - installed 9630 package manifests
+2026-12-07 14:33:32,508-0600 INFO  miktex - visiting repository https://mirrors.ucr.ac.cr/CTAN/systems/win32/miktex/tm/packages/...
+2026-12-07 14:33:32,508-0600 INFO  miktex - repository type: remote package repository
+2026-12-07 14:33:32,510-0600 INFO  miktex - loading package repository manifest...
+2026-12-07 14:33:32,511-0600 INFO  miktex - downloading https://mirrors.ucr.ac.cr/CTAN/systems/win32/miktex/tm/packages/miktex-zzdb1-2.9.tar.lzma...
+2026-12-07 14:33:32,511-0600 INFO  miktex.packagemanager - going to download https://mirrors.ucr.ac.cr/CTAN/systems/win32/miktex/tm/packages/miktex-zzdb1-2.9.tar.lzma
+2026-12-07 14:33:33,162-0600 INFO  miktex - 0.46 MB, 5.62 Mbit/s
+2026-12-07 14:33:34,086-0600 WARN  miktex.packagemanager - dependency problem: ms is required by _miktex-latex-packages
+2026-12-07 14:33:34,086-0600 WARN  miktex.packagemanager - dependency problem: showframe is required by _miktex-latex-packages
+2026-12-07 14:33:34,086-0600 WARN  miktex.packagemanager - dependency problem: thailatex is required by _miktex-latex-packages
+2026-12-07 14:33:34,088-0600 WARN  miktex.packagemanager - dependency problem: luxi is required by _miktex-fonts-type1
+2026-12-07 14:33:37,218-0600 INFO  miktex - package repository digest: 96fc407b3ddafce69780fddde933c38e
+2026-12-07 14:33:37,219-0600 INFO  miktex.packagemanager - miktex-lzma-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,222-0600 INFO  miktex.packagemanager - miktex-xml2pmx-bin-x64: new essential package
+2026-12-07 14:33:37,225-0600 INFO  miktex.packagemanager - miktex-chktex-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,226-0600 INFO  miktex.packagemanager - miktex-cjkutils-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,228-0600 INFO  miktex.packagemanager - miktex-gd-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,228-0600 INFO  miktex.packagemanager - miktex-dvisvgm-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,229-0600 INFO  miktex.packagemanager - miktex-zlib-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,230-0600 INFO  miktex.packagemanager - miktex-pixman-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,230-0600 INFO  miktex.packagemanager - miktex-qt6-bin-x64: new essential package
+2026-12-07 14:33:37,234-0600 INFO  miktex.packagemanager - miktex-posix-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,236-0600 INFO  miktex.packagemanager - miktex-tex2xindy-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,240-0600 INFO  miktex.packagemanager - miktex-bibarts-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,242-0600 INFO  miktex.packagemanager - miktex-fribidixetex-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,244-0600 INFO  miktex.packagemanager - miktex-dvips-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,248-0600 INFO  miktex.packagemanager - miktex-xindy-bin-x64: new essential package
+2026-12-07 14:33:37,251-0600 INFO  miktex.packagemanager - miktex-bibtex-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,251-0600 INFO  miktex.packagemanager - biber-windows-x64: new essential package
+2026-12-07 14:33:37,253-0600 INFO  miktex.packagemanager - miktex-libressl-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,254-0600 INFO  miktex.packagemanager - miktex-teckit-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,260-0600 INFO  miktex.packagemanager - miktex-metafont-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,261-0600 INFO  miktex.packagemanager - miktex-log4cxx-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,262-0600 INFO  miktex.packagemanager - miktex-mtprint-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,266-0600 INFO  miktex.packagemanager - miktex-texify-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,267-0600 INFO  miktex.packagemanager - miktex-ghostscript-bin-x64: new essential package
+2026-12-07 14:33:37,271-0600 INFO  miktex.packagemanager - miktex-jpeg-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,274-0600 INFO  miktex.packagemanager - miktex-expat-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,275-0600 INFO  miktex.packagemanager - miktex-ps2pk-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,277-0600 INFO  miktex.packagemanager - miktex-dvicopy-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,279-0600 INFO  miktex.packagemanager - miktex-axohelp-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,280-0600 INFO  miktex.packagemanager - miktex-mktex-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,282-0600 INFO  miktex.packagemanager - miktex-misc: new essential package
+2026-12-07 14:33:37,283-0600 INFO  miktex.packagemanager - miktex-luatex-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,283-0600 INFO  miktex.packagemanager - miktex-patgen-bin-x64: new essential package
+2026-12-07 14:33:37,283-0600 INFO  miktex.packagemanager - miktex-ttf2pk2-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,284-0600 INFO  miktex.packagemanager - miktex-lua53-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,285-0600 INFO  miktex.packagemanager - miktex-m-tx-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,285-0600 INFO  miktex.packagemanager - miktex-dvips: new essential package
+2026-12-07 14:33:37,286-0600 INFO  miktex.packagemanager - miktex-texworks-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,287-0600 INFO  miktex.packagemanager - miktex-freetype2-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,287-0600 INFO  miktex.packagemanager - miktex-pdftex-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,291-0600 INFO  miktex.packagemanager - miktex-icu-bin-x64: new essential package
+2026-12-07 14:33:37,294-0600 INFO  miktex.packagemanager - miktex-cweb-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,295-0600 INFO  miktex.packagemanager - miktex-hitex-bin-x64: new essential package
+2026-12-07 14:33:37,296-0600 INFO  miktex.packagemanager - miktex-mpmcli-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,296-0600 INFO  miktex.packagemanager - miktex-tex4ht-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,296-0600 INFO  miktex.packagemanager - miktex-tex-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,296-0600 INFO  miktex.packagemanager - miktex-mspack-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,348-0600 INFO  miktex.packagemanager - miktex-web-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,349-0600 INFO  miktex.packagemanager - miktex-popt-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,350-0600 INFO  miktex.packagemanager - miktex-harfbuzz-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,352-0600 INFO  miktex.packagemanager - miktex-arctrl-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,352-0600 INFO  miktex.packagemanager - miktex-asymptote-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,352-0600 INFO  miktex.packagemanager - miktex-findtexmf-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,352-0600 INFO  miktex.packagemanager - miktex-autosp-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,352-0600 INFO  miktex.packagemanager - miktex-bibtex8bit-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,352-0600 INFO  miktex.packagemanager - miktex-bzip2-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,352-0600 INFO  miktex.packagemanager - miktex-cairo-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,352-0600 INFO  miktex.packagemanager - miktex-console-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,352-0600 INFO  miktex.packagemanager - miktex-curl-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-devnag-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-dvipdfmx-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-dvipng-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-epstopdf-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-fmt-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-fontconfig: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-fontconfig-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-fonts-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-freeglut-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-graphite2-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-gregorio-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-gsf2pk-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-hunspell-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-kpathsea-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-lacheck-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-lcdf-typetools-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-makeindex-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-md5-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,353-0600 INFO  miktex.packagemanager - miktex-metapost-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-mfware-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-mo-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-mthelp-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-omegaware-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-pmx-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-png-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-poppler-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-psutils-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-ptex-bin-x64: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-runtime-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-synctex-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-tdsutil-bin-x64: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-texware-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,354-0600 INFO  miktex.packagemanager - miktex-ucrt-bin-x64: new essential package
+2026-12-07 14:33:37,355-0600 INFO  miktex.packagemanager - miktex-upmendex-bin-x64: new essential package
+2026-12-07 14:33:37,355-0600 INFO  miktex.packagemanager - miktex-uriparser-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,355-0600 INFO  miktex.packagemanager - miktex-vc140-bin-x64: new essential package
+2026-12-07 14:33:37,357-0600 INFO  miktex.packagemanager - miktex-xetex-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,357-0600 INFO  miktex.packagemanager - miktex-yap-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,357-0600 INFO  miktex.packagemanager - miktex-zip-bin-x64: new essential package
+2026-12-07 14:33:37,357-0600 INFO  miktex.packagemanager - miktex-zzip-bin-x64-2.9: new essential package
+2026-12-07 14:33:37,371-0600 INFO  miktex.packagemanager - tetex: new essential package
+2026-12-07 14:33:37,495-0600 FATAL miktex - pgf: package is not installed
+2026-12-07 14:33:37,629-0600 INFO  miktex - this process (6880) finishes with exit code 1
+2026-12-08 14:55:31,614-0600 INFO  miktex - this is One MiKTeX Utility 1.11 (MiKTeX 25.12)
+2026-12-08 14:55:31,614-0600 INFO  miktex - this process (36020) started by xelatex in directory C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\Entregables\latex_v5 with command line: miktex --disable-installer formats build xelatex --engine xetex
+2026-12-08 14:55:31,617-0600 INFO  miktex - Building format 'xelatex' with engine 'xetex'...
+2026-12-08 14:55:31,620-0600 INFO  miktex.core - start process: miktex-makefmt.exe --engine=xetex --dest-name=xelatex --no-dump xelatex.ini --miktex-disable-maintenance --miktex-disable-diagnose
+2026-12-08 14:56:19,970-0600 INFO  miktex - this is One MiKTeX Utility 1.11 (MiKTeX 25.12)
+2026-12-08 14:56:19,970-0600 INFO  miktex - this process (7456) started by miktex-xetex in directory C:\Users\capit\AppData\Local\Temp\mik18939 with command line: miktex fontmaps configure
+2026-12-08 14:56:19,974-0600 FATAL miktex - empty configuration
+2026-12-08 14:56:20,076-0600 INFO  miktex - this process (7456) finishes with exit code 1
+2026-12-08 14:56:20,606-0600 ERROR miktex - sub-process error output has been saved to 'C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\.tex-state\data\miktex\log\miktex-makefmt_2026-12-08-145620.out'
+2026-12-08 14:56:20,607-0600 FATAL miktex - The executed process did not succeed.
+2026-12-08 14:56:20,607-0600 FATAL miktex - Info: fileName="C:\Users\capit\AppData\Local\Programs\MiKTeX\miktex\bin\x64\miktex-makefmt.exe", exitCode="1"
+2026-12-08 14:56:20,607-0600 FATAL miktex - Source: 
+2026-12-08 14:56:20,607-0600 FATAL miktex - Line: 0
+2026-12-08 14:56:20,608-0600 INFO  miktex - this process (36020) finishes with exit code 1

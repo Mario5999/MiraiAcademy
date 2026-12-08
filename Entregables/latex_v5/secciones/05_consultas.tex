@@ -1,0 +1,23 @@
+\section{Catálogo de operaciones y consultas}
+Los identificadores S, D, Q y O se asignaron para documentación; no son IDs embebidos en el software. Las sentencias describen patrones del código y bitácoras. Salvo evidencia concreta, no se declaran transcripciones literales ejecutadas.
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{.08\textwidth}p{.17\textwidth}p{.47\textwidth}p{.19\textwidth}}
+\caption{Operaciones representativas por motor}\\
+\toprule ID & Objetivo & Patrón documentado & Verificación\\\midrule\endfirsthead
+\toprule ID & Objetivo & Patrón documentado & Verificación\\\midrule\endhead
+S01 & Inscripción & Consulta por estudiante y curso; pareja única. & DDL y Fase 4\\
+S02 & Calificación & Upsert por estudiante y actividad; nota entre 0 y 10. & Evidencia incremento 2\\
+S03 & Outbox & Reclamo ordenado con \texttt{FOR UPDATE SKIP LOCKED}. & Código y Fase 4\\
+D01 & Material & Búsqueda por \texttt{\_id}; esquema validado. & MongoDB y UI\\
+D02 & Entregas & Filtro por actividad y orden de fecha descendente. & Evidencia incremento 2\\
+D03 & Reintento & Filtro de estado de proyección pendiente/error. & Worker y Outbox\\
+Q01 & Cursos inscritos & Camino Estudiante--INSCRITO\_EN--Curso. & Fase 4\\
+Q02 & Colaboración & Recorrido COLABORO\_CON; escritura con MERGE idempotente. & Fase 5 / incremento 2\\
+Q03 & Prerrequisitos & Recorrido de longitud variable sobre PRERREQUISITO\_DE. & Código; salida no archivada\\
+O01 & Entrega integrada & SQL valida; MongoDB almacena; Neo4j proyecta. & 20 muestras; evidencia latencia\\
+O02 & Recuperación & Worker reintenta evento pendiente y actualiza proyección. & Smoke Fase 4\\
+\bottomrule
+\end{longtable}
+\setlength{\tabcolsep}{6pt}\normalsize
+Las consultas exactas se contrastan en backend y scripts; los parámetros, restricciones y casos negativos están en anexo C. Los recorridos Q01--Q03 son patrones documentados, no resultados adjuntos salvo las fases indicadas.

@@ -1,0 +1,31 @@
+\section{Propuesta de aplicación}
+\subsection{Contexto y problemática}
+La administración académica reúne información con estructuras distintas: datos tabulares de usuarios, cursos y calificaciones; recursos y entregas con metadatos variables; y relaciones que conectan estudiantes, profesores, cursos y temas. Mantener esas vistas requiere coordinar persistencia y autorización entre componentes. La gu\'ia acad\'emica solicita una aplicaci\'on que integre justificadamente los modelos relacional, documental y de grafos \cite{guia_upchiapas}. Mirai Academy implementa un prototipo que integra estos casos en una plataforma web.
+
+\subsection{Objetivos y alcance}
+El objetivo general es construir una aplicación académica que gestione cursos y actividades mediante una API y tres modelos de almacenamiento coordinados. Los objetivos específicos son administrar identidades y roles, modelar inscripciones y calificaciones, almacenar materiales y entregas, representar intereses y colaboraciones, y permitir la recuperación de proyecciones mediante eventos pendientes.
+
+El alcance comprobado corresponde a una aplicación local de demostración. Incluye autenticación JWT, gestión académica, materiales, actividades, entregas grupales, calificaciones, recomendaciones y consulta de colaboración. No se documenta un despliegue institucional público, usuarios reales, analítica de calidad de recomendación ni prueba de carga concurrente.
+
+\subsection{Usuarios y necesidades}
+Estudiantes consultan cursos, se inscriben, revisan materiales y entregan actividades individualmente o en grupo. Profesores administran cursos asignados, publican actividades, revisan entregas y califican. Administradores mantienen temas, prerrequisitos y cuentas. Los permisos efectivos dependen del rol y de la relación del usuario con el curso.
+
+\subsection{Criterios de aceptación de la propuesta}
+Los identificadores MA-RF se asignaron para este informe; el código no contiene un catálogo institucional de requisitos. “Verificado” indica respaldo en artefactos y bitácoras enumerados, no validación independiente.
+\begin{table}[p]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Requisitos funcionales y estado de evidencia}\label{tab:req}
+\begin{tabularx}{\textwidth}{P{.12\textwidth}P{.13\textwidth}P{.12\textwidth}P{.20\textwidth}X P{.12\textwidth}}
+\toprule ID & Requisito & Actor & Criterio & Evidencia & Estado\\\midrule
+MA-RF-01 & Registro e inicio de sesi\'on & Usuario & Perfil y JWT emitido & Auth; log integral & Verificado\\
+MA-RF-02 & Temas y prerrequisitos & Admin & Crear/listar y relacionar temas & Academic; Fase 5 & Verificado\\
+MA-RF-03 & Crear y publicar cursos & Profesor & Curso visible en cat\'alogo & Academic; Fase 5 & Verificado\\
+MA-RF-04 & Inscribir estudiantes & Estudiante & Inscripci\'on guardada y proyectada & Fase 4; arranque limpio & Verificado\\
+MA-RF-05 & Administrar materiales & Profesor o estudiante inscrito & Archivo permitido; descarga autorizada & Router recursos; UI & Verificado\\
+MA-RF-06 & Crear actividades & Profesor & Datos SQL y detalle documental & Router recursos; incr. 2 & Verificado\\
+MA-RF-07 & Entrega en equipo & Estudiante & Autores elegibles; persistencia integrada & Router entregas; latencia & Verificado\\
+MA-RF-08 & Calificar entrega & Profesor asignado & Nota v\'alida por alumno/actividad & Router entregas; incr. 2 & Verificado\\
+MA-RF-09 & Recomendar cursos & Estudiante & Cursos sugeridos por relaciones & Insights; incr. 2 & Verificado\\
+MA-RF-10 & Consultar colaboraciones & Usuario autorizado & Relaciones derivadas de coautor\'ia & Fase 5; Neo4j & Verificado\\
+MA-RF-11 & Gestionar cuentas & Admin & Cambio de estado autorizado & Academic; Fase 5 & Verificado\\
+MA-RF-12 & Recuperar proyecciones & Worker/API & Reintento de evento pendiente & Smoke de Fase 4 & Verificado en escenario registrado\\
+\bottomrule\end{tabularx}\end{table}\normalsize

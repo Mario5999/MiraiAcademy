@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="900" viewBox="0 0 620 900" role="img" aria-labelledby="title desc">
+  <title id="title">Metodología de validación de Mirai Academy</title>
+  <desc id="desc">Cuatro pasos de validación: preparar servicios, enviar una entrega grupal, verificar los tres motores y medir veinte solicitudes secuenciales.</desc>
+  <defs>
+    <style>
+      .title { font: 700 27px Arial, sans-serif; fill: #14395b; }
+      .num { font: 700 23px Arial, sans-serif; fill: #fff; }
+      .head { font: 700 24px Arial, sans-serif; fill: #14395b; }
+      .body { font: 20px Arial, sans-serif; fill: #263746; }
+      .card { fill: #fff; stroke: #3978a8; stroke-width: 3; }
+      .line { stroke: #3978a8; stroke-width: 5; fill: none; }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto">
+      <path d="M1,1 L10,6 L1,11" fill="none" stroke="#3978a8" stroke-width="2.5"/>
+    </marker>
+  </defs>
+  <rect width="620" height="900" rx="24" fill="#f5f9fc"/>
+  <text x="310" y="48" text-anchor="middle" class="title">Procedimiento de validación</text>
+
+  <rect x="38" y="78" width="544" height="158" rx="18" class="card"/>
+  <circle cx="83" cy="120" r="25" fill="#176b87"/><text x="83" y="128" text-anchor="middle" class="num">1</text>
+  <text x="126" y="128" class="head">Preparar servicios</text>
+  <text x="67" y="177" class="body">Iniciar la API y comprobar conexión</text>
+  <text x="67" y="207" class="body">con PostgreSQL, MongoDB y Neo4j.</text>
+
+  <path d="M310 243 V267" class="line" marker-end="url(#arrowhead)"/>
+  <rect x="38" y="280" width="544" height="158" rx="18" class="card"/>
+  <circle cx="83" cy="322" r="25" fill="#176b87"/><text x="83" y="330" text-anchor="middle" class="num">2</text>
+  <text x="126" y="330" class="head">Enviar entrega grupal</text>
+  <text x="67" y="379" class="body">Registrar una entrega para una</text>
+  <text x="67" y="409" class="body">actividad mediante la API.</text>
+
+  <path d="M310 445 V469" class="line" marker-end="url(#arrowhead)"/>
+  <rect x="38" y="482" width="544" height="178" rx="18" class="card"/>
+  <circle cx="83" cy="524" r="25" fill="#176b87"/><text x="83" y="532" text-anchor="middle" class="num">3</text>
+  <text x="126" y="532" class="head">Verificar los datos</text>
+  <text x="67" y="581" class="body">PostgreSQL: autorización.</text>
+  <text x="67" y="611" class="body">MongoDB: entrega; Neo4j:</text>
+  <text x="67" y="641" class="body">relación de colaboración.</text>
+
+  <path d="M310 667 V691" class="line" marker-end="url(#arrowhead)"/>
+  <rect x="38" y="704" width="544" height="158" rx="18" class="card"/>
+  <circle cx="83" cy="746" r="25" fill="#176b87"/><text x="83" y="754" text-anchor="middle" class="num">4</text>
+  <text x="126" y="754" class="head">Medir la respuesta</text>
+  <text x="67" y="803" class="body">20 solicitudes secuenciales,</text>
+  <text x="67" y="833" class="body">sin concurrencia.</text>
+</svg>

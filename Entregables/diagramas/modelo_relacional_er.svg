@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="620" viewBox="0 0 1100 620">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#75968b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/><text x="550.0" y="38" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#111111">Modelo relacional PostgreSQL: claves y relaciones</text>
+<line x1="230" y1="150" x2="290" y2="150" stroke="#75968b" stroke-width="2" marker-end="url(#a)"/><text x="260.0" y="145.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#61736d">1:N</text>
+<line x1="135" y1="200" x2="135" y2="270" stroke="#75968b" stroke-width="2" marker-end="url(#a)"/><text x="135.0" y="230.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#61736d">1:1</text>
+<line x1="385" y1="200" x2="385" y2="270" stroke="#75968b" stroke-width="2" marker-end="url(#a)"/><text x="385.0" y="230.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#61736d">1:1</text>
+<line x1="480" y1="320" x2="540" y2="320" stroke="#75968b" stroke-width="2" marker-end="url(#a)"/><text x="510.0" y="315.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#61736d">N:M puente</text>
+<line x1="730" y1="320" x2="790" y2="320" stroke="#75968b" stroke-width="2" marker-end="url(#a)"/><text x="760.0" y="315.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#61736d">N:M puente</text>
+<line x1="135" y1="370" x2="135" y2="450" stroke="#75968b" stroke-width="2" marker-end="url(#a)"/><text x="135.0" y="405.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#61736d">1:N</text>
+<line x1="635" y1="370" x2="385" y2="450" stroke="#75968b" stroke-width="2" marker-end="url(#a)"/><text x="510.0" y="405.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#61736d">1:N</text>
+<line x1="480" y1="500" x2="540" y2="500" stroke="#75968b" stroke-width="2" marker-end="url(#a)"/><text x="510.0" y="495.0" text-anchor="middle" font-family="Arial" font-size="13" fill="#61736d">1:N</text>
+<rect x="40" y="100" width="190" height="100" rx="12" fill="#e7f4ef" stroke="#16866f" stroke-width="2"/><text x="135.0" y="127" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#111111">rol</text>
+<text x="52" y="152" font-family="Arial" font-size="13" fill="#20312d">PK rol_id</text>
+<rect x="290" y="100" width="190" height="100" rx="12" fill="#eaf1fb" stroke="#16866f" stroke-width="2"/><text x="385.0" y="127" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#111111">usuario</text>
+<text x="302" y="152" font-family="Arial" font-size="13" fill="#20312d">PK usuario_id</text>
+<text x="302" y="171" font-family="Arial" font-size="13" fill="#20312d">FK rol_id</text>
+<rect x="40" y="270" width="190" height="100" rx="12" fill="#eaf1fb" stroke="#16866f" stroke-width="2"/><text x="135.0" y="297" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#111111">estudiante</text>
+<text x="52" y="322" font-family="Arial" font-size="13" fill="#20312d">PK/FK usuario_id</text>
+<rect x="290" y="270" width="190" height="100" rx="12" fill="#eaf1fb" stroke="#16866f" stroke-width="2"/><text x="385.0" y="297" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#111111">profesor</text>
+<text x="302" y="322" font-family="Arial" font-size="13" fill="#20312d">PK/FK usuario_id</text>
+<rect x="540" y="270" width="190" height="100" rx="12" fill="#e7f4ef" stroke="#16866f" stroke-width="2"/><text x="635.0" y="297" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#111111">curso</text>
+<text x="552" y="322" font-family="Arial" font-size="13" fill="#20312d">PK curso_id</text>
+<text x="552" y="341" font-family="Arial" font-size="13" fill="#20312d">FK creado_por</text>
+<rect x="790" y="100" width="190" height="100" rx="12" fill="#fff2d9" stroke="#16866f" stroke-width="2"/><text x="885.0" y="127" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#111111">tema</text>
+<text x="802" y="152" font-family="Arial" font-size="13" fill="#20312d">PK tema_id</text>
+<text x="802" y="171" font-family="Arial" font-size="13" fill="#20312d">UNIQUE slug</text>
+<rect x="540" y="100" width="190" height="100" rx="12" fill="#fff2d9" stroke="#16866f" stroke-width="2"/><text x="635.0" y="127" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#111111">profesor_curso</text>
+<text x="552" y="152" font-family="Arial" font-size="13" fill="#20312d">PK/FK profesor_id</text>
+<text x="552" y="171" font-family="Arial" font-size="13" fill="#20312d">PK/FK curso_id</text>
+<rect x="790" y="270" width="190" height="100" rx="12" fill="#fff2d9" stroke="#16866f" stroke-width="2"/><text x="885.0" y="297" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#111111">curso_tema</text>
+<text x="802" y="322" font-family="Arial" font-size="13" fill="#20312d">PK/FK curso_id</text>
+<text x="802" y="341" font-family="Arial" font-size="13" fill="#20312d">PK/FK tema_id</text>
+<rect x="40" y="450" width="190" height="100" rx="12" fill="#fff2d9" stroke="#16866f" stroke-width="2"/><text x="135.0" y="477" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#111111">inscripcion</text>
+<text x="52" y="502" font-family="Arial" font-size="13" fill="#20312d">PK id</text>
+<text x="52" y="521" font-family="Arial" font-size="13" fill="#20312d">FK alumno/curso</text>
+<rect x="290" y="450" width="190" height="100" rx="12" fill="#eaf1fb" stroke="#16866f" stroke-width="2"/><text x="385.0" y="477" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#111111">actividad</text>
+<text x="302" y="502" font-family="Arial" font-size="13" fill="#20312d">PK actividad_id</text>
+<text x="302" y="521" font-family="Arial" font-size="13" fill="#20312d">FK curso/profesor</text>
+<rect x="540" y="450" width="190" height="100" rx="12" fill="#fff2d9" stroke="#16866f" stroke-width="2"/><text x="635.0" y="477" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#111111">calificacion</text>
+<text x="552" y="502" font-family="Arial" font-size="13" fill="#20312d">PK id</text>
+<text x="552" y="521" font-family="Arial" font-size="13" fill="#20312d">FK alumno/actividad</text>
+<rect x="790" y="450" width="190" height="100" rx="12" fill="#eaf1fb" stroke="#16866f" stroke-width="2"/><text x="885.0" y="477" text-anchor="middle" font-family="Arial" font-size="17" font-weight="bold" fill="#111111">outbox_evento</text>
+<text x="802" y="502" font-family="Arial" font-size="13" fill="#20312d">PK evento_id</text>
+<text x="802" y="521" font-family="Arial" font-size="13" fill="#20312d">entidad_id UUID</text>
+</svg>

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[
+  box/.style={draw=teal!70!black,rounded corners=5pt,fill=green!5,minimum width=3.8cm,minimum height=1.12cm,align=center,font=\small},
+  link/.style={-{Stealth[length=2mm]},draw=teal!70!black,thick},
+  label/.style={font=\footnotesize,fill=white,inner sep=2pt}
+]
+\node[font=\Large\bfseries,text=blue!55!black] at (0,4.5) {Modelo conceptual del dominio};
+\node[box] (user) at (0,3.25) {\textbf{Usuario}\\rol, estado};
+\node[box,fill=blue!4] (student) at (-3.9,1.35) {\textbf{Estudiante}\\perfil acad\'emico};
+\node[box,fill=blue!4] (teacher) at (3.9,1.35) {\textbf{Profesor}\\perfil docente};
+\node[box] (course) at (0,0) {\textbf{Curso}\\publicaci\'on, docentes};
+\node[box] (material) at (-5.1,-2.1) {\textbf{Material}\\recurso del curso};
+\node[box,fill=blue!4] (activity) at (0,-2.1) {\textbf{Actividad}\\instrucciones, r\'ubrica};
+\node[box,fill=orange!8] (topic) at (5.1,-2.1) {\textbf{Tema}\\cat\'alogo, prerrequisitos};
+\node[box,fill=orange!8] (delivery) at (0,-4) {\textbf{Entrega y nota}\\coautores, evaluaci\'on};
+\draw[link] (user.south west) -- node[label,above left]{perfil 1:1} (student.north);
+\draw[link] (user.south east) -- node[label,above right]{perfil 1:1} (teacher.north);
+\draw[link] (student.south) -- node[label,below left]{inscripci\'on N:M} (course.west);
+\draw[link] (teacher.south) -- node[label,below right]{docencia} (course.east);
+\draw[link] (course.south west) -- node[label,above left]{material} (material.north);
+\draw[link] (course.south) -- node[label,right]{actividad} (activity.north);
+\draw[link] (course.south east) -- node[label,above right]{temas N:M} (topic.north);
+\draw[link] (activity.south) -- node[label,right]{entregas} (delivery.north);
+\end{tikzpicture}

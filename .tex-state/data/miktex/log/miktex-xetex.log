@@ -1,0 +1,42 @@
+2026-12-07 14:32:53,478-0600 INFO  miktex-xetex - this process (30168) started by miktex-makefmt in directory C:\Users\capit\AppData\Local\Temp\mik72191 with command line: miktex-xetex.exe --miktex-disable-installer --miktex-disable-maintenance --miktex-disable-diagnose --interaction=nonstopmode --initialize --halt-on-error --alias=xelatex --job-name=xelatex --enable-etex xelatex.ini
+2026-12-07 14:32:53,479-0600 INFO  miktex-xetex - running on Windows 10.0.26300
+2026-12-07 14:32:53,479-0600 INFO  miktex-xetex - this is MiKTeX-XETEX 4.16.0 (0.999997) (MiKTeX 25.12)
+2026-12-07 14:32:53,483-0600 INFO  miktex-xetex - allowing known shell commands
+2026-12-07 14:32:53,564-0600 INFO  miktex-xetex - this process (30168) finishes with exit code 1
+2026-12-07 14:32:53,565-0600 WARN  miktex-xetex.core - still open: "C:/Users/capit/Desktop/Proyecto de Base de datos en la nube/.tex-state/install/tex/latex/latexconfig/xelatex.ini"
+2026-12-08 14:55:32,326-0600 INFO  miktex-xetex - this process (12632) started by miktex-makefmt in directory C:\Users\capit\AppData\Local\Temp\mik18939 with command line: miktex-xetex.exe --miktex-disable-maintenance --miktex-disable-diagnose --interaction=nonstopmode --initialize --halt-on-error --alias=xelatex --job-name=xelatex --enable-etex xelatex.ini
+2026-12-08 14:55:32,326-0600 INFO  miktex-xetex - running on Windows 10.0.26300
+2026-12-08 14:55:32,327-0600 INFO  miktex-xetex - this is MiKTeX-XETEX 4.16.0 (0.999997) (MiKTeX 25.12)
+2026-12-08 14:55:32,332-0600 INFO  miktex-xetex - allowing known shell commands
+2026-12-08 14:55:33,444-0600 WARN  miktex-xetex.packagemanager - dependency problem: ms is required by _miktex-latex-packages
+2026-12-08 14:55:33,445-0600 WARN  miktex-xetex.packagemanager - dependency problem: showframe is required by _miktex-latex-packages
+2026-12-08 14:55:33,445-0600 WARN  miktex-xetex.packagemanager - dependency problem: thailatex is required by _miktex-latex-packages
+2026-12-08 14:55:33,446-0600 WARN  miktex-xetex.packagemanager - dependency problem: luxi is required by _miktex-fonts-type1
+2026-12-08 14:56:11,441-0600 INFO  miktex-xetex - installing package ltxbase triggered by tex/latex/base\latex.ltx
+2026-12-08 14:56:11,452-0600 INFO  miktex-xetex.packagemanager - going to download https://api2.miktex.org/hello
+2026-12-08 14:56:12,163-0600 INFO  miktex-xetex.packagemanager - going to download https://api2.miktex.org/repositories/7cad0341c53e679e6e57a9614a896eca
+2026-12-08 14:56:12,352-0600 INFO  miktex-xetex - mpm: starting package maintenance...
+2026-12-08 14:56:12,352-0600 INFO  miktex-xetex - mpm: installation directory: "C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\.tex-state/install"
+2026-12-08 14:56:12,353-0600 INFO  miktex-xetex - mpm: package repository: https://mirrors.mit.edu/CTAN/systems/win32/miktex/tm/packages/
+2026-12-08 14:56:12,365-0600 INFO  miktex-xetex - mpm: visiting repository https://mirrors.mit.edu/CTAN/systems/win32/miktex/tm/packages/...
+2026-12-08 14:56:12,365-0600 INFO  miktex-xetex - mpm: repository type: remote package repository
+2026-12-08 14:56:12,369-0600 INFO  miktex-xetex - mpm: loading package repository manifest...
+2026-12-08 14:56:12,370-0600 INFO  miktex-xetex - mpm: downloading https://mirrors.mit.edu/CTAN/systems/win32/miktex/tm/packages/miktex-zzdb1-2.9.tar.lzma...
+2026-12-08 14:56:12,371-0600 INFO  miktex-xetex.packagemanager - going to download https://mirrors.mit.edu/CTAN/systems/win32/miktex/tm/packages/miktex-zzdb1-2.9.tar.lzma
+2026-12-08 14:56:14,875-0600 INFO  miktex-xetex - mpm: 0.46 MB, 1.46 Mbit/s
+2026-12-08 14:56:15,476-0600 INFO  miktex-xetex - mpm: package repository digest: 96fc407b3ddafce69780fddde933c38e
+2026-12-08 14:56:15,476-0600 INFO  miktex-xetex - mpm: going to download 267570 bytes
+2026-12-08 14:56:15,476-0600 INFO  miktex-xetex - mpm: going to install 172 file(s) (1 package(s))
+2026-12-08 14:56:16,138-0600 INFO  miktex-xetex.packagemanager - installing package ltxbase
+2026-12-08 14:56:16,139-0600 INFO  miktex-xetex - mpm: downloading https://mirrors.mit.edu/CTAN/systems/win32/miktex/tm/packages/ltxbase.tar.lzma...
+2026-12-08 14:56:16,141-0600 INFO  miktex-xetex.packagemanager - going to download https://mirrors.mit.edu/CTAN/systems/win32/miktex/tm/packages/ltxbase.tar.lzma
+2026-12-08 14:56:18,330-0600 INFO  miktex-xetex - mpm: 0.27 MB, 0.98 Mbit/s
+2026-12-08 14:56:18,337-0600 INFO  miktex-xetex - mpm: extracting files from ltxbase.tar.lzma...
+2026-12-08 14:56:19,537-0600 INFO  miktex-xetex.core - start process: miktex fontmaps configure
+2026-12-08 14:56:20,089-0600 FATAL miktex-xetex - The executed process did not succeed.
+2026-12-08 14:56:20,090-0600 FATAL miktex-xetex - Info: fileName="C:\Users\capit\AppData\Local\Programs\MiKTeX\miktex\bin\x64\miktex.exe", exitCode="1"
+2026-12-08 14:56:20,090-0600 FATAL miktex-xetex - Source: 
+2026-12-08 14:56:20,090-0600 FATAL miktex-xetex - Line: 0
+2026-12-08 14:56:20,335-0600 INFO  miktex-xetex - this process (12632) finishes with exit code 1
+2026-12-08 14:56:20,414-0600 WARN  miktex-xetex.core - still open: "C:/Users/capit/Desktop/Proyecto de Base de datos en la nube/.tex-state/install/tex/latex/latexconfig/xelatex.ini"
+2026-12-08 14:56:20,415-0600 WARN  miktex-xetex.core - still open: "C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\.tex-state/install\tex/latex/base\latex.ltx"

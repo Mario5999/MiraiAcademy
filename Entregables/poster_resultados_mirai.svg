@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="690" viewBox="0 0 1000 690" role="img" aria-labelledby="title desc">
+  <title id="title">Resultados de la entrega grupal integrada de Mirai Academy</title>
+  <desc id="desc">Veinte solicitudes secuenciales a la entrega integrada. Todas respondieron HTTP 201. Latencia: mediana 52.90 milisegundos, percentil 95 de 66.80 milisegundos y máximo de 80.66 milisegundos. PostgreSQL autorizó, MongoDB guardó la entrega y Neo4j registró la colaboración.</desc>
+  <defs>
+    <style>
+      .title { font: 700 34px Arial, sans-serif; fill: #14395b; }
+      .label { font: 700 19px Arial, sans-serif; fill: #35546d; }
+      .value { font: 700 35px Arial, sans-serif; fill: #14395b; }
+      .unit { font: 17px Arial, sans-serif; fill: #526879; }
+      .section { font: 700 21px Arial, sans-serif; fill: #14395b; }
+      .text { font: 18px Arial, sans-serif; fill: #263746; }
+      .small { font: 15px Arial, sans-serif; fill: #445b6c; }
+    </style>
+  </defs>
+  <rect width="1000" height="690" rx="24" fill="#f5f9fc"/>
+  <text x="500" y="50" text-anchor="middle" class="title">Resultados de la entrega integrada</text>
+
+  <rect x="40" y="78" width="285" height="115" rx="17" fill="#ffffff" stroke="#3978a8" stroke-width="2.5"/>
+  <text x="182" y="111" text-anchor="middle" class="label">Solicitudes</text>
+  <text x="182" y="158" text-anchor="middle" class="value">20</text>
+  <text x="182" y="181" text-anchor="middle" class="unit">secuenciales</text>
+
+  <rect x="357" y="78" width="285" height="115" rx="17" fill="#ffffff" stroke="#3978a8" stroke-width="2.5"/>
+  <text x="499" y="111" text-anchor="middle" class="label">Respuesta</text>
+  <text x="499" y="158" text-anchor="middle" class="value">HTTP 201</text>
+  <text x="499" y="181" text-anchor="middle" class="unit">entrega creada</text>
+
+  <rect x="674" y="78" width="285" height="115" rx="17" fill="#e8f3f7" stroke="#176b87" stroke-width="3"/>
+  <text x="816" y="111" text-anchor="middle" class="label">Latencia p95</text>
+  <text x="816" y="158" text-anchor="middle" class="value">66.80 ms</text>
+  <text x="816" y="181" text-anchor="middle" class="unit">operación integrada</text>
+
+  <text x="55" y="242" class="section">Latencia observada (ms)</text>
+  <text x="55" y="271" class="small">Escala de 0 a 90 ms</text>
+  <line x1="260" y1="296" x2="260" y2="486" stroke="#b9cad6" stroke-width="2"/>
+  <line x1="260" y1="486" x2="930" y2="486" stroke="#b9cad6" stroke-width="2"/>
+  <g class="small" text-anchor="middle">
+    <text x="260" y="511">0</text><text x="483" y="511">30</text><text x="707" y="511">60</text><text x="930" y="511">90</text>
+  </g>
+  <g stroke="#d7e2e9" stroke-width="1.5">
+    <line x1="483" y1="296" x2="483" y2="486"/><line x1="707" y1="296" x2="707" y2="486"/><line x1="930" y1="296" x2="930" y2="486"/>
+  </g>
+  <g class="label" text-anchor="end">
+    <text x="238" y="337">Mediana</text><text x="238" y="397">p95</text><text x="238" y="457">Máximo</text>
+  </g>
+  <rect x="260" y="316" width="394" height="30" rx="8" fill="#4d91b8"/>
+  <rect x="260" y="376" width="496" height="30" rx="8" fill="#176b87"/>
+  <rect x="260" y="436" width="600" height="30" rx="8" fill="#14395b"/>
+  <g class="label">
+    <text x="666" y="338">52.90</text><text x="768" y="398">66.80</text><text x="872" y="458">80.66</text>
+  </g>
+
+  <rect x="40" y="540" width="919" height="68" rx="15" fill="#e8f3f7"/>
+  <text x="64" y="568" class="section">Flujo verificado</text>
+  <text x="64" y="592" class="text">PostgreSQL: autorización  →  MongoDB: entrega  →  Neo4j: colaboración</text>
+
+  <text x="500" y="640" text-anchor="middle" class="small">Medición local: 20 solicitudes secuenciales, sin concurrencia, con datos y cachés calientes.</text>
+  <text x="500" y="663" text-anchor="middle" class="small">Resultado exploratorio; no representa una prueba de carga ni un SLA.</text>
+</svg>

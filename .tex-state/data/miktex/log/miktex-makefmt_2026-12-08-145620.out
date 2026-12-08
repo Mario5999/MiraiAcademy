@@ -1,0 +1,36 @@
+Running miktex-xetex.exe...
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (INITEX)
+ restricted \write18 enabled.
+entering extended mode
+
+(C:/Users/capit/Desktop/Proyecto de Base de datos en la nube/.tex-state/install
+/tex/latex/latexconfig/xelatex.ini
+(C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\.tex-state/install
+\tex/latex/base\latex.ltx
+(C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\.tex-state/install
+\tex/latex/base\texsys.cfg)
+./texsys.aux found
+
+
+\@currdir set to: ./.
+
+
+Assuming \openin and \input 
+have the same search path.
+
+
+Defining UNIX/DOS style filename parser.
+
+catcodes, registers, parameters,
+LaTeX2e <2026-11-01>
+! LaTeX requires expl3.
+<argument> \errmessage {LaTeX requires expl3}
+                                             \batchmode \read -1 to \reserve...
+l.1148   }
+          
+No pages of output.
+Transcript written on xelatex.log.
+
+Sorry, but miktex-makefmt did not succeed.
+
+The 

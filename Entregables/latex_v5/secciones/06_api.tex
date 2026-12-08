@@ -1,0 +1,24 @@
+\section{Backend y API REST}
+\subsection{Arquitectura del backend}
+FastAPI organiza routers, esquemas de entrada/salida, servicios y repositorios. Los routers aplican dependencias de autenticación y roles; los servicios coordinan reglas y acceso a motores mediante drivers. OpenAPI describe el contrato disponible en \texttt{/docs}. La aplicación expone \texttt{/health/live} y \texttt{/health/ready}.
+
+\subsection{Catálogo de endpoints}
+La tabla resume grupos documentados en los routers; respuestas negativas dependen de las condiciones de negocio y el contrato activo.
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{P{.15\textwidth}P{.23\textwidth}P{.16\textwidth}P{.22\textwidth}P{.12\textwidth}}
+\caption{Grupos de rutas REST y respuestas documentadas}\\\toprule Método & Endpoint & Rol & Motores & HTTP\\\midrule\endfirsthead\toprule Método & Endpoint & Rol & Motores & HTTP\\\midrule\endhead
+POST/GET & \texttt{/auth/registro}, \texttt{/auth/login}, \texttt{/auth/me} & Público/usuario & PostgreSQL & 200, 201, 401, 422\\
+GET/POST & \texttt{/temas} & Admin & PostgreSQL, Neo4j & 200, 201, 403, 422\\
+GET/POST & \texttt{/cursos} & Público/Prof. & PostgreSQL & 200, 201, 403, 422\\
+POST & Publicar curso; inscribir & Prof./Est. & PostgreSQL; Outbox; Neo4j & 200, 201, 403, 404, 409\\
+GET/PATCH & \texttt{/admin/usuarios} & Admin & PostgreSQL & 200, 403, 404, 422\\
+POST/GET & Materiales y descarga & Prof./inscrito & MongoDB; archivos & 200, 201, 403, 404, 422\\
+POST/GET & Actividades & Prof./autorizado & PostgreSQL; MongoDB & 200, 201, 403, 422\\
+POST/GET & Entregas & Est./Prof. & PostgreSQL; MongoDB; Neo4j & 200, 201, 403, 404, 422, 503\\
+POST/PATCH & Calificar entrega & Prof. asignado & PostgreSQL; MongoDB/Outbox & 200, 403, 404, 422\\
+GET & Recomendaciones y colaboración & Est./usuario auth. & Neo4j; PostgreSQL & 200, 401, 403, 404\\
+GET & Salud live/readiness & Público local & API/tres motores & 200\\
+\bottomrule\end{longtable}
+\setlength{\tabcolsep}{6pt}\normalsize
+Abreviaturas: Prof., profesor; Est., estudiante; auth., usuario autenticado. Las rutas y esquemas JSON detallados se encuentran en \texttt{Catalogo\_API.md}. Los códigos listados dependen del escenario. Se omiten secretos. La lista permitida de archivos incluye PDF, DOCX, PPTX, TXT, MD, ZIP, PNG y JPG, con máximo de 10,000,000 bytes y validación de extensión, MIME y contenido. La descarga requiere inscripción o asignación docente. La autenticación usa JWT Bearer HS256 con expiración configurable (120 minutos en la configuración documentada); las contraseñas se almacenan mediante hash Argon2. El secreto JWT no aparece en este informe.

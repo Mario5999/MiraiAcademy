@@ -1,0 +1,37 @@
+\section*{Anexo C. Cat\'alogo de consultas y operaciones verificadas}
+\addcontentsline{toc}{section}{Anexo C. Cat\'alogo de consultas y operaciones verificadas}
+Los fragmentos se incluyen directamente desde los archivos del repositorio mediante rangos de l\'ineas; por tanto, el c\'odigo mostrado puede contrastarse con su fuente. Los par\'ametros y el prop\'osito se describen junto a cada fragmento. Las bit\'acoras disponibles registran resultados de escenarios agregados; no se conservaron salidas crudas independientes para cada sentencia. Cuando se indica esto, no debe interpretarse como ausencia de ejecuci\'on funcional del escenario ni como resultado de consulta archivado.
+
+\subsection*{PostgreSQL}
+\paragraph{S01 -- Cat\'alogo publicado.} Lista cursos publicados y agrega sus temas. Fuente: \path{backend/app/routers/academic.py}, l\'ineas 139--155. Par?metros: ninguno. Resultado esperado: cursos publicados con temas; la salida individual de esta consulta no est\'a archivada. Restricciones: solo estado publicado; \texttt{LEFT JOIN} conserva cursos sin temas.
+\lstinputlisting[firstline=139,lastline=155]{../../backend/app/routers/academic.py}
+
+\paragraph{S02 -- Inscripci\'on idempotente.} Inserta la pareja estudiante-curso o reactiva una inscripci\'on dada de baja. Fuente: \path{backend/app/routers/academic.py}, l\'ineas 207--216. Par\'ametros: UUID estudiante y curso. Restricci\'on: la pareja es \texttt{UNIQUE}; si ya est\'a activa, no se crea duplicado. La evidencia de Fase 4 cubre el flujo, pero no guarda el retorno de esta sentencia por separado.
+\lstinputlisting[firstline=207,lastline=216]{../../backend/app/routers/academic.py}
+
+\paragraph{S03 -- Reclamo de Outbox.} El worker reclama eventos pendientes en orden y evita que dos workers tomen la misma fila. Fuente: \path{backend/app/services/outbox.py}, l\'ineas 40--50. Par\'ametro: tama\~no de lote. Resultado por consulta no archivado; smoke de Fase 4 documenta el escenario de recuperaci\'on.
+\lstinputlisting[firstline=40,lastline=50]{../../backend/app/services/outbox.py}
+
+\subsection*{MongoDB}
+\paragraph{D01 -- Materiales activos del curso.} Consulta documentos de materiales del curso y ordena por fecha descendente. Fuente: \path{backend/app/routers/resources.py}, l\'ineas 82--86. Par\'ametro: UUID de curso. La respuesta individual no se archiv\'o; la evidencia UI acredita la ruta como parte del flujo.
+\lstinputlisting[firstline=82,lastline=86]{../../backend/app/routers/resources.py}
+
+\paragraph{D02 -- Entregas del curso.} Filtra por curso y ordena por fecha de entrega. Fuente: \path{backend/app/routers/submissions.py}, l\'ineas 20--29. Par\'ametro: UUID de curso; acceso restringido por autorizaci\'on del docente o administrador. Incremento 2 registra escenario agregado de 20 muestras de entrega integrada, no el cursor crudo.
+\lstinputlisting[firstline=20,lastline=29]{../../backend/app/routers/submissions.py}
+
+\paragraph{D03 -- Documentos pendientes de proyecci\'on.} El worker busca entregas cuyo grafo sigue pendiente y cuya actualizaci\'on super\'o el umbral de espera. Fuente: \path{backend/app/services/outbox.py}, l\'ineas 235--240. La bit\'acora de recuperaci\'on es de escenario; no contiene el resultado Mongo aislado.
+\lstinputlisting[firstline=235,lastline=240]{../../backend/app/services/outbox.py}
+
+\subsection*{Neo4j}
+\paragraph{Q01 -- Recomendaciones.} Recorre temas de cursos candidatos y requisitos previos para producir razones de recomendaci\'on. Fuente: \path{backend/app/routers/insights.py}, l\'ineas 235--258. Par\'ametros: \texttt{student\_id}, \texttt{candidate\_ids}, \texttt{covered\_topic\_ids}; el backend deriva candidatos tras filtrar cursos publicados y excluir inscripciones. El resultado de esta sentencia no se archiv\'o por separado.
+\lstinputlisting[firstline=235,lastline=258]{../../backend/app/routers/insights.py}
+
+\paragraph{Q02 -- Proyecci\'on de coautor\'ia.} Crea o actualiza relaci\'on sim\'etrica e incorpora cada entrega una sola vez. Fuente: \path{backend/app/services/outbox.py}, l\'ineas 186--197. Par\'ametros: identificadores de estudiantes y entrega. El escenario de colaboraci\'on aparece en las evidencias de Fase 5; salida cruda no archivada.
+\lstinputlisting[firstline=186,lastline=197]{../../backend/app/services/outbox.py}
+
+\paragraph{Q03 -- Prevenci\'on de ciclos.} Busca un camino previo antes de crear la relaci\'on dirigida de prerrequisito. Fuente: \path{backend/app/routers/insights.py}, l\'ineas 174--190. Par\'ametros: tema avanzado y tema requisito. C\'odigo fuente verificado; resultado de consulta no archivado.
+\lstinputlisting[firstline=174,lastline=190]{../../backend/app/routers/insights.py}
+
+\subsection*{Operaciones integradas}
+\paragraph{O01 -- Entrega grupal.} API valida elegibilidad en PostgreSQL, persiste el documento en MongoDB y proyecta coautor\'ia en Neo4j mediante Outbox. La medici\'on hist\'orica informada corresponde a 20 muestras; se reportan p50, promedio, p95 y m\'aximo en la secci\'on 8. No se atribuye esa latencia a una consulta individual.
+\paragraph{O02 -- Recuperaci\'on.} Evento fallido permanece pendiente y es reintentado por worker; las bit\'acoras de Fase 4 describen el escenario. La evidencia no es una traza por sentencia ni una prueba de carga.

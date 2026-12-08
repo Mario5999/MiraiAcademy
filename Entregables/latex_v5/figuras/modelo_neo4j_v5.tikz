@@ -1,0 +1,16 @@
+\begin{tikzpicture}[>=Stealth,node distance=2.5cm,entity/.style={draw=teal!70!black,ellipse,fill=green!7,minimum width=3cm,minimum height=1.2cm,align=center,font=\small},rel/.style={-{Stealth[length=2mm]},draw=blue!65!black,thick}]
+\node[font=\Large\bfseries,text=blue!55!black] at (6.8,4.15) {Etiquetas, propiedades e identidad verificadas};
+\node[entity] (s) at (0,1) {Estudiante\\usuario\_id};
+\node[entity] (c) at (6.4,1) {Curso\\curso\_id};
+\node[entity] (t) at (12.8,1) {Tema\\tema\_id, slug};
+\node[entity] (p) at (6.4,-2.5) {Profesor\\usuario\_id};
+\node[entity] (t2) at (12.8,-2.5) {Tema\\misma etiqueta};
+\node[entity] (s2) at (0,-2.5) {Estudiante\\usuario\_id};
+\draw[rel] (s) -- node[above,font=\footnotesize]{INSCRITO\_EN} (c);
+\draw[rel] (c) -- node[above,font=\footnotesize]{TRATA\_SOBRE} (t);
+\draw[rel] (s) to[bend left=18] node[above]{INTERESADO\_EN} (t);
+\draw[rel] (p) -- node[above,font=\footnotesize]{DOMINA\_TEMA} (t2);
+\draw[rel] (t2) -- node[right]{PRERREQUISITO\_DE} (t);
+\draw[<->,thick,red!65!black] (s) -- node[right,align=left]{COLABORO\_CON\\(simétrica)} (s2);
+\node[draw,rounded corners,align=left,text width=15.4cm,font=\scriptsize] at (6.4,-4.65) {Constraints de unicidad: Estudiante.usuario\_id; Profesor.usuario\_id; Curso.curso\_id; Tema.tema\_id y Tema.slug. No se declaran restricciones de existencia ni de relaciones. La colaboracion se consulta sin depender de orientacion. Propiedades documentadas en codigo: entrega\_ids y veces\_colaborado. Tema repetido en el dibujo representa dos nodos de la misma etiqueta para mostrar la direccion del prerrequisito.};
+\end{tikzpicture}

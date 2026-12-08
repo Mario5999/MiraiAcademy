@@ -1,0 +1,20 @@
+This is XeTeX, Version 3.141592653-2.6-0.999997 (MiKTeX 25.12) (INITEX)  7 DEC 2026 14:32
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**"C:/Users/capit/Desktop/Proyecto de Base de datos en la nube/.tex-state/insta
+ll/tex/latex/latexconfig/xelatex.ini"
+
+(C:/Users/capit/Desktop/Proyecto de Base de datos en la nube/.tex-state/install
+/tex/latex/latexconfig/xelatex.ini
+! I can't find file `latex.ltx'.
+l.17 \input latex.ltx
+                     
+(Press Enter to retry, or Control-C to exit)
+Please type another input file name
+! Emergency stop.
+l.17 \input latex.ltx
+                     
+*** (job aborted, file error in nonstop mode)
+
+No pages of output.

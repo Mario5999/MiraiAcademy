@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="900" viewBox="0 0 1520 900">
+<defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#477b6c"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="760" y="42" text-anchor="middle" font-family="Arial" font-size="27" font-weight="700" fill="#19384e">Despliegue local verificado en Docker Compose</text>
+<rect x="35" y="75" width="640" height="760" rx="20" fill="#f8fbfa" stroke="#16866f" stroke-width="3"/>
+<text x="355" y="112" text-anchor="middle" font-family="Arial" font-size="22" font-weight="700" fill="#19384e">Host Windows</text>
+<rect x="90" y="155" width="530" height="135" rx="14" fill="#eaf1fb" stroke="#477b6c" stroke-width="2"/>
+<text x="355.0" y="187" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#142f43">Frontend + FastAPI</text><text x="108" y="219" font-family="Arial" font-size="15" fill="#20312d">http://127.0.0.1:8000  |  REST + JWT</text><text x="108" y="243" font-family="Arial" font-size="15" fill="#20312d">Incluye worker Outbox como tarea async</text>
+<rect x="90" y="355" width="530" height="100" rx="14" fill="#eaf1fb" stroke="#477b6c" stroke-width="2"/>
+<text x="355.0" y="387" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#142f43">Archivos de aplicacion</text><text x="108" y="419" font-family="Arial" font-size="15" fill="#20312d">./uploads/ en el host</text><text x="108" y="443" font-family="Arial" font-size="15" fill="#20312d">metadata de archivos en MongoDB</text>
+<rect x="90" y="530" width="530" height="210" rx="14" fill="#eaf1fb" stroke="#477b6c" stroke-width="2"/>
+<text x="355.0" y="562" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#142f43">Docker Compose (proceso local)</text><text x="108" y="594" font-family="Arial" font-size="15" fill="#20312d">Levanta solo los tres motores</text><text x="108" y="618" font-family="Arial" font-size="15" fill="#20312d">Los puertos se publican en loopback</text>
+<rect x="790" y="120" width="665" height="150" rx="14" fill="#fff2d9" stroke="#16866f" stroke-width="2"/>
+<text x="1122" y="154" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#142f43">Container: PostgreSQL 16.16</text><text x="814" y="192" font-family="Arial" font-size="16" fill="#20312d">127.0.0.1:5433 -> 5432</text><text x="814" y="228" font-family="Arial" font-size="15" fill="#20312d">volume: miraiacademy_postgres_data</text>
+<rect x="790" y="350" width="665" height="150" rx="14" fill="#fff2d9" stroke="#16866f" stroke-width="2"/>
+<text x="1122" y="384" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#142f43">Container: MongoDB 8.0.38</text><text x="814" y="422" font-family="Arial" font-size="16" fill="#20312d">127.0.0.1:27018 -> 27017</text><text x="814" y="458" font-family="Arial" font-size="15" fill="#20312d">volume: miraiacademy_mongo_data</text>
+<rect x="790" y="580" width="665" height="150" rx="14" fill="#fff2d9" stroke="#16866f" stroke-width="2"/>
+<text x="1122" y="614" text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" fill="#142f43">Container: Neo4j 5.26.32 Community</text><text x="814" y="652" font-family="Arial" font-size="16" fill="#20312d">7475 -> 7474 (HTTP); 7688 -> 7687 (Bolt)</text><text x="814" y="688" font-family="Arial" font-size="15" fill="#20312d">volume: miraiacademy_neo4j_data</text>
+<path d="M620,220 L710,220 L710,225 L790,225" fill="none" stroke="#477b6c" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M620,220 L710,220 L710,425 L790,425" fill="none" stroke="#477b6c" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M620,220 L710,220 L710,635 L790,635" fill="none" stroke="#477b6c" stroke-width="3" marker-end="url(#arr)"/>
+<text x="720" y="865" text-anchor="middle" font-family="Arial" font-size="15" fill="#20312d">Frontend y backend se ejecutan en el host; el worker no es contenedor independiente. Compose aporta volumenes persistentes a cada motor.</text>
+</svg>

@@ -1,0 +1,17 @@
+\section{Implementación de las tres bases}
+\subsection{PostgreSQL}
+Docker Compose fija PostgreSQL 16.16. El DDL inicializa el esquema \texttt{miraiacademy}, 12 tablas y tres roles. Las PK/FK, UNIQUE y CHECK, índices y nulabilidad se encuentran en el diccionario. Entre las reglas comprobables: correo único por índice sobre \texttt{LOWER(correo)}, slug único, pareja estudiante-curso única, nota de 0 a 10, ponderación individual de 0 a 100, e índice parcial para eventos pendientes de Outbox. La suma de ponderaciones activas se valida en la API, no mediante CHECK entre filas. \texttt{outbox\_evento} almacena el evento dentro de la transacción PostgreSQL que origina el cambio. La instantánea local de solo lectura del 7 de diciembre de 2026 contabilizó 41 filas.
+
+\subsection{MongoDB}
+Compose fija MongoDB 8.0.38. El script inicializa tres colecciones con validadores JSON Schema estrictos e índices. Materiales, actividades y entregas mantienen documentos con referencias UUID lógicas a entidades maestras SQL; MongoDB no impone claves foráneas hacia PostgreSQL. Los archivos permitidos son PDF, DOCX, PPTX, TXT, MD, ZIP, PNG y JPG, con máximo de 10,000,000 bytes; el backend comprueba extensión, MIME y contenido. Los binarios se guardan bajo \texttt{uploads/} en el host. La muestra local observada contenía dos materiales, una actividad y una entrega.
+
+\subsection{Neo4j}
+Compose fija Neo4j 5.26.32 Community. El script declara cinco constraints de unicidad: IDs de Estudiante, Profesor, Curso y Tema, y slug de Tema. No se declara existencia obligatoria de propiedades ni constraint para relaciones. Las proyecciones usan \texttt{MERGE}; la dirección de las relaciones se documenta en el modelo de grafos. La instantánea local observó 11 nodos y 13 relaciones.
+
+\subsection{Carga inicial y estado posterior}
+\begin{table}[htbp]\centering\small\caption{Estados observados en ambientes distintos}\begin{tabularx}{\textwidth}{p{.16\textwidth}X X}\toprule Motor & Arranque limpio aislado & Muestra local poblada (7-dic-2026)\\\midrule
+PostgreSQL & 12 tablas, 3 roles y cero filas de dominio & 12 tablas; 41 filas totales\\
+MongoDB & 3 colecciones, 0 documentos & 3 colecciones; 4 documentos\\
+Neo4j & 5 constraints, 0 nodos & 11 nodos; 13 relaciones\\
+\bottomrule\end{tabularx}\end{table}
+El estado inicial procede de evidencia histórica de reconstrucción aislada; la muestra poblada se consultó en modo de solo lectura. Son ambientes distintos, no una secuencia antes/después de los mismos volúmenes. Fuentes: \path{arranque_limpio.txt} y \path{conteos_snapshot_2026-12-07.txt}. La preparación de esta edición no borró ni modificó volúmenes.

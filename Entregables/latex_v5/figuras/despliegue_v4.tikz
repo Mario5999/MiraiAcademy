@@ -1,0 +1,20 @@
+\begin{tikzpicture}[
+  host/.style={draw=teal!70!black,rounded corners=8pt,fill=green!3,minimum width=7.7cm,minimum height=8cm},
+  service/.style={draw=teal!70!black,rounded corners=5pt,fill=blue!4,text width=6.8cm,minimum height=1.45cm,align=left,font=\small},
+  container/.style={draw=orange!70!black,rounded corners=5pt,fill=orange!6,text width=7.3cm,minimum height=1.55cm,align=left,font=\small},
+  conn/.style={-{Stealth[length=2.5mm]},draw=teal!70!black,thick}
+]
+\node[font=\Large\bfseries,text=blue!55!black] at (5.15,4.8) {Despliegue local verificado en Docker Compose};
+\node[host] at (0,0) {};
+\node[font=\large\bfseries] at (0,3.4) {Host Windows};
+\node[service] (api) at (0,1.9) {\textbf{Frontend + FastAPI}\\http://127.0.0.1:8000; REST + JWT\\Worker Outbox como tarea async en FastAPI};
+\node[service] (files) at (0,-.25) {\textbf{Archivos locales} \texttt{uploads/}\\Metadatos de materiales y entregas en MongoDB};
+\node[service] at (0,-2.5) {\textbf{Docker Compose}\\Puertos publicados solo en loopback\\Vol\'umenes nombrados por motor};
+\node[container] (pg) at (10.3,2.7) {\textbf{PostgreSQL 16.16}\\127.0.0.1:5433 $\to$ 5432\\Volumen \texttt{miraiacademy\_postgres\_data}};
+\node[container] (mongo) at (10.3,.1) {\textbf{MongoDB 8.0.38}\\127.0.0.1:27018 $\to$ 27017\\Volumen \texttt{miraiacademy\_mongo\_data}};
+\node[container] (neo) at (10.3,-2.5) {\textbf{Neo4j 5.26.32 Community}\\127.0.0.1:7475 $\to$ 7474 HTTP; 7688 $\to$ 7687 Bolt\\Volumen \texttt{miraiacademy\_neo4j\_data}};
+\draw[conn] ([yshift=10pt]api.east) -- (4.9,2.25) |- (pg.west);
+\draw[conn] (api.east) -- (5.7,1.9) |- (mongo.west);
+\draw[conn] ([yshift=-10pt]api.east) -- (4.9,1.55) |- (neo.west);
+\draw[conn] (api.south) -- (files.north);
+\end{tikzpicture}

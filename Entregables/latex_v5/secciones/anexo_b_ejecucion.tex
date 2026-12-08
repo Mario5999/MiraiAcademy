@@ -1,0 +1,43 @@
+\section*{Anexo B. Repositorio y procedimiento de ejecuci\'on}
+\addcontentsline{toc}{section}{Anexo B. Repositorio y procedimiento de ejecuci\'on}
+
+\paragraph{Repositorio.} El c\'odigo fuente est\'a publicado en \href{https://github.com/Mario5999/INGENIERIA-DE-DATOS}{GitHub: Mario5999/INGENIERIA-DE-DATOS}. El checkout espec\'ifico asociado a las bit\'acoras hist\'oricas no qued\'o registrado; este informe no atribuye un hash de commit a esos resultados.
+
+\paragraph{Requisitos locales.} Windows 10/11, PowerShell, Docker Desktop en ejecuci\'on y Python 3.12 o posterior. Docker Compose inicia PostgreSQL 16.16, MongoDB 8.0.38 y Neo4j 5.26.32 Community. FastAPI sirve el frontend y no requiere compilaci\'on independiente. Ejecuta los siguientes pasos desde la ra\'iz del repositorio clonado.
+
+\paragraph{1. Clonar y preparar configuraci\'on.} Si el proyecto a\'un no est\'a clonado:
+\begin{lstlisting}
+git clone https://github.com/Mario5999/INGENIERIA-DE-DATOS.git
+Set-Location INGENIERIA-DE-DATOS
+if (-not (Test-Path Implementacion/.env)) {
+    Copy-Item Implementacion/.env.example Implementacion/.env
+}
+\end{lstlisting}
+Revisa \texttt{Implementacion/.env} antes del arranque y conserva sus valores solo para desarrollo local. No publiques el archivo ni reutilices credenciales de demostraci\'on fuera de este entorno. Si ya tienes un archivo local, no lo reemplaces con el ejemplo.
+
+\paragraph{2. Iniciar los motores y verificar el esquema.} Desde la ra\'iz del repositorio:
+\begin{lstlisting}
+docker compose --env-file Implementacion/.env up -d --wait --wait-timeout 240
+./Implementacion/evidencia/capturar_fase3.ps1
+\end{lstlisting}
+Compose espera las comprobaciones de salud. El script verifica el esquema relacional y las colecciones MongoDB, aplica y verifica las constraints e índices de Neo4j, y guarda evidencia en \texttt{Implementacion/evidencia/}. Puertos locales: PostgreSQL 5433, MongoDB 27018, Neo4j Browser 7475 y Bolt 7688.
+
+\paragraph{3. Instalar dependencias e iniciar la API.} En una terminal de PowerShell desde la ra\'iz:
+\begin{lstlisting}
+python -m venv backend/.venv
+backend/.venv/Scripts/python.exe -m pip install -e ./backend
+backend/.venv/Scripts/python.exe backend/run.py
+\end{lstlisting}
+La API escucha en \texttt{127.0.0.1:8000}; deja esta terminal abierta mientras usas la aplicaci\'on. URLs: interfaz \url{http://127.0.0.1:8000/}, Swagger/OpenAPI \url{http://127.0.0.1:8000/docs}, readiness de los tres motores \url{http://127.0.0.1:8000/health/ready} y liveness \url{http://127.0.0.1:8000/health/live}. Para comprobar readiness desde otra terminal: \texttt{Invoke-RestMethod http://127.0.0.1:8000/health/ready}.
+
+\paragraph{4. Datos de demostraci\'on (opcional).} Para poblar un entorno vac\'io una sola vez, abre otra terminal en la ra\'iz:
+\begin{lstlisting}
+backend/.venv/Scripts/python.exe Implementacion/evidencia/seed_demo.py
+\end{lstlisting}
+La semilla es aditiva, no limpia ni reinicia las bases y genera credenciales locales en \path{Implementacion/evidencia/demo_access.local.txt}. No la repitas sobre el mismo entorno si quieres evitar duplicados; no distribuyas ese archivo.
+
+\paragraph{5. Detener la ejecuci\'on.} Usa \texttt{Ctrl+C} en la terminal de FastAPI y, desde otra terminal en la ra\'iz, det\'en los contenedores:
+\begin{lstlisting}
+docker compose --env-file Implementacion/.env down
+\end{lstlisting}
+Este comando conserva los vol\'umenes. No agregues \texttt{-v} salvo que quieras borrar deliberadamente los datos locales. Los validadores de Fases 4--6 no son parte del arranque: escriben datos y archivos de prueba y requieren un entorno aislado para repetirse. Los 53 casos y las mediciones del informe son resultados hist\'oricos, no una corrida de este procedimiento.

@@ -1,0 +1,21 @@
+2026-12-08 14:55:31,126-0600 INFO  xelatex - this process (24880) started by powershell in directory C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\Entregables\latex_v5 with command line: C:\Users\capit\AppData\Local\Programs\MiKTeX\miktex\bin\x64\xelatex.exe -disable-installer -interaction=nonstopmode -halt-on-error -jobname=mirai-correccion main.tex
+2026-12-08 14:55:31,126-0600 INFO  xelatex - running on Windows 10.0.26300
+2026-12-08 14:55:31,129-0600 INFO  xelatex - this is MiKTeX-XETEX 4.16.0 (0.999997) (MiKTeX 25.12)
+2026-12-08 14:55:31,132-0600 INFO  xelatex - allowing known shell commands
+2026-12-08 14:55:31,172-0600 INFO  xelatex - going to create file: xelatex.fmt
+2026-12-08 14:55:31,173-0600 INFO  xelatex.core - start process: miktex --disable-installer formats build xelatex --engine xetex
+2026-12-08 14:56:20,618-0600 ERROR xelatex - C:\Users\capit\AppData\Local\Programs\MiKTeX\miktex\bin\x64\miktex.exe did not succeed; exitCode: 1
+2026-12-08 14:56:20,618-0600 ERROR xelatex - output:
+2026-12-08 14:56:20,618-0600 ERROR xelatex - Building format 'xelatex' with engine 'xetex'...
+
+Sorry, but: The executed process did not succeed.
+
+2026-12-08 14:56:20,618-0600 FATAL xelatex.core - The memory dump file could not be found.
+2026-12-08 14:56:20,618-0600 FATAL xelatex.core - Data: fileName="xelatex.fmt"
+2026-12-08 14:56:20,618-0600 FATAL xelatex.core - Source: Libraries\MiKTeX\TeXAndFriends\texmfapp.cpp:697
+2026-12-08 14:56:20,619-0600 FATAL xelatex - The memory dump file could not be found.
+2026-12-08 14:56:20,619-0600 FATAL xelatex - Info: fileName="xelatex.fmt"
+2026-12-08 14:56:20,619-0600 FATAL xelatex - Source: Libraries\MiKTeX\TeXAndFriends\texmfapp.cpp
+2026-12-08 14:56:20,619-0600 FATAL xelatex - Line: 697
+2026-12-08 14:56:20,621-0600 INFO  xelatex - this process (24880) finishes with exit code 1
+2026-12-08 14:56:20,622-0600 ERROR xelatex - major issue: So far, you have not checked for MiKTeX updates.

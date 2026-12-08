@@ -1,0 +1,4 @@
+2026-12-08 14:54:33,331-0600 INFO  pdftoppm - this process (5380) started by powershell in directory C:\Users\capit\Desktop\Proyecto de Base de datos en la nube\Entregables with command line: C:\Users\capit\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdftoppm.exe -r 105 -f 6 -l 16 -png Informe_Final_MiraiAcademy_2.pdf mirai-before
+2026-12-08 14:54:33,331-0600 INFO  pdftoppm - running on Windows 10.0.26300
+2026-12-08 14:54:35,190-0600 INFO  pdftoppm - this process (5380) finishes with exit code 0
+2026-12-08 14:54:35,191-0600 ERROR pdftoppm - major issue: So far, you have not checked for MiKTeX updates.

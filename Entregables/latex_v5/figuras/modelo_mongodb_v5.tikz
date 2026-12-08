@@ -1,0 +1,15 @@
+\begin{tikzpicture}[
+  box/.style={draw=teal!70!black,rounded corners=5pt,fill=green!5,text width=3.65cm,minimum height=1.65cm,align=center,font=\small},
+  conn/.style={-{Stealth[length=2mm]},draw=teal!70!black,thick},
+  label/.style={font=\footnotesize,inner sep=2pt}
+]
+\node[font=\Large\bfseries,text=blue!55!black] at (6.9,3.3) {Colecciones MongoDB y referencias l\'ogicas};
+\node[box] (materials) at (0,1) {\textbf{materiales}\\ObjectId; curso~UUID\\archivo embebido};
+\node[box,fill=blue!4] (activities) at (7.1,1) {\textbf{actividades}\\\texttt{\_id} = \texttt{actividad\_id} SQL\\recursos y r\'ubrica};
+\node[box,fill=orange!8] (submissions) at (13.8,1) {\textbf{entregas}\\ObjectId; UUID l\'ogicos\\coautores; \texttt{estado\_grafo}\\calificaciones espejo};
+\node[box] (sql) at (7.1,-2.45) {\textbf{PostgreSQL}\\autoridad de datos};
+\node[box,fill=blue!4] (graph) at (13.8,-2.45) {\textbf{Neo4j}\\proyecci\'on \texttt{COLABORO\_CON}};
+\draw[conn] (activities.west) -- node[label,above]{UUID compartido} (materials.east);
+\draw[conn] (activities.south) -- node[label,right]{actividad SQL} (sql.north);
+\draw[conn] (submissions.south) -- node[label,right]{coautores} (graph.north);
+\end{tikzpicture}

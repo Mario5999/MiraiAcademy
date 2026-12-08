@@ -8,10 +8,9 @@ La suite integral de Fases 4-6 reportó 53/53 casos aprobados, incluida una escr
 
 El informe consolidado para entrega está en [`Entregables/Informe_Final_MiraiAcademy.pdf`](Entregables/Informe_Final_MiraiAcademy.pdf). Su fuente HTML y el generador reproducible están en `Entregables/`.
 
-## Informe evaluado y commit de referencia
+## Informe evaluado y repositorio
 
 - Repositorio: https://github.com/Mario5999/INGENIERIA-DE-DATOS
-- Commit base del checkout evaluado: `11f706b04ef53f04e0334695314b5a8ce6ec0688`
 - Informe: [`Entregables/Informe_Final_MiraiAcademy.pdf`](Entregables/Informe_Final_MiraiAcademy.pdf)
 - Suite consolidada: `backend/.venv/Scripts/python.exe Implementacion/evidencia/validar_integral.py` (API local activa; Edge con depuracion remota en el puerto 9225).
 

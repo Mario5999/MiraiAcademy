@@ -1,0 +1,20 @@
+\section{Arquitectura y selecci\'on tecnol\'ogica}
+\subsection{Arquitectura general}
+El frontend se comunica por REST con el backend FastAPI. El backend aplica autenticación JWT, reglas de negocio y repositorios que usan los drivers PostgreSQL, MongoDB y Neo4j. Docker Compose levanta los motores con volúmenes persistentes; frontend, API y archivos se ejecutan o almacenan en el host Windows. La tarea Outbox se inicia dentro del ciclo de vida del proceso FastAPI. Los motores y herramientas se documentan en sus manuales oficiales \cite{postgresql,mongodb,neo4j,fastapi,compose,openapi,rfc7519,outbox}.
+\begin{figure}[htbp]\centering\includegraphics[width=.96\textwidth]{figuras/arquitectura_general.pdf}\caption{Componentes de Mirai Academy y límites de ejecución.}\label{fig:arquitectura}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=.96\textwidth]{figuras/arquitectura_integracion.pdf}\caption{Autoridad y proyecciones entre los modelos de persistencia.}\label{fig:integración-motores}\end{figure}
+\begin{figure}[htbp]\centering\resizebox{.98\textwidth}{!}{\input{figuras/despliegue_v4.tikz}}\caption{Despliegue local: motores en contenedores y frontend/API en el host.}\label{fig:despliegue}\end{figure}
+
+\subsection{Autoridad por dato y consistencia}
+PostgreSQL es fuente de verdad para identidad, roles, cursos, inscripciones, actividades y calificaciones. MongoDB mantiene materiales, detalle variable de actividad, entregas y espejo documental de notas. Neo4j conserva proyecciones para recomendaciones y relaciones de colaboración. Los UUID compartidos no crean una transacción distribuida.
+
+\subsection{Recuperación mediante Outbox}
+El evento derivado del cambio SQL se inserta en \texttt{outbox\_evento} dentro de la misma transacción PostgreSQL. La API intenta proyectarlo inmediatamente. El worker, una tarea asíncrona del proceso FastAPI, consulta cada 30 segundos; reclama hasta 20 filas con \texttt{FOR UPDATE SKIP LOCKED}; marca las filas procesando; reintenta con retroceso exponencial hasta 900 segundos; y devuelve a pendiente eventos que llevan más de dos minutos procesando. Para entregas cuyo documento maestro está en MongoDB, el documento conserva \texttt{estado\_grafo}, versión e intentos. La evidencia de fallo y recuperación se resume en la Sección 8.4.
+
+\subsection{Seleccion de motores}
+\begin{table}[htbp]\centering\small\caption{Justificaci\'on de seleccion y alternativas viables}\begin{tabularx}{\textwidth}{p{.15\textwidth}X X}\toprule Motor & Necesidad del proyecto & Alternativa y criterio\\\midrule
+PostgreSQL & Entidades académicas relacionadas, FK, transacciones y Outbox. & MySQL/MariaDB cubren el modelo relacional; SQLite sirve para una aplicación local menor. No se afirma una ventaja de rendimiento medida.\\
+MongoDB & Materiales, detalle de actividad y entregas con estructuras documentales. & JSONB en PostgreSQL reduce motores, aunque en este proyecto los agregados usan colecciones con validadores propios.\\
+Neo4j & Recorridos de intereses, prerrequisitos y colaboración. & Tablas de enlace y consultas recursivas pueden expresar relaciones; el grafo hace explícitos nodos y caminos usados por la API.\\
+\bottomrule\end{tabularx}\end{table}
+La seleccion responde a la correspondencia entre modelo y operaciones implementadas, no a una comparación de benchmarks.

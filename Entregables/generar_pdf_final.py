@@ -12,8 +12,8 @@ from PyPDF2 import PdfMerger, PdfReader
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent
 SOURCE_HTML = OUT / "informe_final_miraiacademy.html"
-COVER_PDF = ROOT / "PORTADA PARA FOMATOS DE CLAUDE (6).pdf"
-FINAL_PDF = OUT / "Informe_Final_MiraiAcademy.pdf"
+COVER_PDF = OUT / "__cover_not_used.pdf"
+FINAL_PDF = OUT / "Informe_Final_MiraiAcademy_v2.pdf"
 CDP_PRINTER = OUT / "print_html_cdp.mjs"
 
 
@@ -26,6 +26,10 @@ def inline_project_images(html: str) -> str:
         "../Implementacion/evidencia/fase5_capturas/profesor-red-detalle-1440.png": ROOT
         / "Implementacion/evidencia/fase5_capturas/profesor-red-detalle-1440.png",
     }
+    for svg_path in (OUT / "diagramas").glob("*.svg"):
+        if svg_path.name == "logo_upchiapas.png":
+            continue
+        paths[f"diagramas/{svg_path.name}"] = svg_path
     for source, image_path in paths.items():
         if not image_path.is_file():
             raise FileNotFoundError(f"Falta una captura incluida en el informe: {image_path}")
@@ -52,27 +56,11 @@ def print_html_to_pdf(html: str, html_path: Path, pdf_path: Path) -> None:
 
 
 def reconstructed_cover_html() -> str:
+    logo_path = OUT / "diagramas" / "logo_upchiapas.png"
+    logo = base64.b64encode(logo_path.read_bytes()).decode("ascii") if logo_path.is_file() else ""
     return """<!doctype html><html lang='es'><head><meta charset='utf-8'><style>
-@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#173c3a}
-.page{width:210mm;height:297mm;padding:25mm 23mm 20mm;position:relative;overflow:hidden;background:#f8fbf9}
-.band{height:13mm;background:#087e70;margin:-25mm -23mm 27mm;}
-.seal{width:22mm;height:22mm;border:2px solid #087e70;border-radius:50%;margin:0 auto 10mm;display:flex;align-items:center;justify-content:center;color:#087e70;font-weight:bold;font-size:10pt}
-.univ{text-align:center;letter-spacing:2px;font-size:13pt;font-weight:700;color:#174a44;margin:0 0 8mm}
-.tag{text-align:center;font-size:10pt;letter-spacing:2px;text-transform:uppercase;color:#a47a35;margin-top:8mm}
-h1{text-align:center;font-size:31pt;letter-spacing:1px;margin:4mm 0;color:#087e70}
-.subtitle{text-align:center;font-size:14pt;line-height:1.45;max-width:155mm;margin:0 auto 17mm;color:#526764}
-.line{height:1px;background:#c9ded6;margin:0 auto 13mm;width:58mm}
-.student{text-align:center;font-size:16pt;font-weight:650;margin-bottom:3mm}
-.id{text-align:center;color:#087e70;font-size:11pt;margin-bottom:13mm}
-.info{width:150mm;margin:0 auto;border-collapse:collapse;font-size:10.5pt}.info td{padding:3mm 2mm;border-bottom:1px solid #e0eae5}.info td:first-child{width:42mm;color:#627671;font-weight:600}
-.footer{position:absolute;bottom:16mm;left:23mm;right:23mm;text-align:center;color:#647975;font-size:9pt}
-.rule{position:absolute;left:23mm;right:23mm;bottom:25mm;height:2px;background:#087e70}
-</style></head><body><main class='page'><div class='band'></div><div class='seal'>UP</div>
-<p class='univ'>UNIVERSIDAD POLITÉCNICA DE CHIAPAS</p><p class='tag'>Proyecto final · Bases de datos</p>
-<h1>MIRAI ACADEMY</h1><p class='subtitle'>Diseño, desarrollo e integración de tres modelos de bases de datos en una plataforma académica colaborativa</p>
-<div class='line'></div><p class='student'>Mario Alberto Velazquez Tovilla</p><p class='id'>Matrícula 243716</p>
-<table class='info'><tr><td>Materia</td><td>Base de datos en la nube</td></tr><tr><td>Grado y grupo</td><td>7.º “B”</td></tr><tr><td>Programa</td><td>Licenciatura en Ingeniería en Tecnologías de la Información e Innovación Digital</td></tr><tr><td>Fecha</td><td>7 de diciembre de 2026</td></tr><tr><td>Lugar</td><td>Suchiapa, Chiapas</td></tr></table>
-<div class='rule'></div><p class='footer'>ENTREGA FINAL · PROYECTO INTEGRADOR DE BASES DE DATOS</p></main></body></html>"""
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial,sans-serif;color:#173c37}.page{width:210mm;height:297mm;padding:18mm 22mm;position:relative;overflow:hidden;background:#f8fbf9}.band{height:12mm;background:#16866f;margin:-18mm -22mm 14mm}.logo{width:105mm;height:25mm;object-fit:contain;display:block;margin:0 auto 8mm}.univ{text-align:center;font-size:12pt;font-weight:700;color:#145b4a;margin:0 0 4mm}.degree{text-align:center;font-size:10pt;color:#526764}.tag{text-align:center;color:#a47a35;letter-spacing:1.3pt;text-transform:uppercase;font-size:9pt;margin-top:12mm}h1{text-align:center;font-size:31pt;color:#16866f;margin:4mm 0}.subtitle{text-align:center;font-size:13pt;line-height:1.4;color:#526764;margin:0 auto 9mm;max-width:160mm}.student{text-align:center;font-size:15pt;font-weight:650;margin:0 0 2mm}.id{text-align:center;color:#16866f;margin-bottom:8mm}.info{width:156mm;margin:auto;border-collapse:collapse;font-size:9.5pt}.info td{padding:2.2mm;border-bottom:1px solid #dce9e3}.info td:first-child{width:42mm;color:#627671;font-weight:600}.footer{position:absolute;bottom:15mm;left:22mm;right:22mm;text-align:center;color:#647975;font-size:8.3pt}.rule{position:absolute;left:22mm;right:22mm;bottom:24mm;height:2px;background:#16866f}a{color:#145b4a}
+</style></head><body><main class='page'><div class='band'></div><img class='logo' src='data:image/png;base64,LOGO' alt='Logotipo UP Chiapas'><p class='univ'>UNIVERSIDAD POLIT&Eacute;CNICA DE CHIAPAS</p><p class='degree'>Ingenier&iacute;a en Tecnolog&iacute;as de la Informaci&oacute;n e Innovaci&oacute;n Digital</p><p class='tag'>Proyecto integrador &middot; Bases de datos</p><h1>MIRAI ACADEMY</h1><p class='subtitle'>Dise&ntilde;o e integraci&oacute;n de PostgreSQL, MongoDB y Neo4j en una plataforma acad&eacute;mica colaborativa</p><p class='student'>Mario Alberto Velazquez Tovilla</p><p class='id'>Matr&iacute;cula 243716</p><table class='info'><tr><td>Materia</td><td>Base de datos en la nube</td></tr><tr><td>Grado y grupo</td><td>7.&ordm; B</td></tr><tr><td>Proyecto</td><td>Proyecto integrador</td></tr><tr><td>Profesor</td><td>Pendiente de confirmar</td></tr><tr><td>Evaluaci&oacute;n</td><td>Pendiente de confirmar</td></tr><tr><td>Periodo</td><td>Pendiente de confirmar</td></tr><tr><td>Fecha y lugar</td><td>7 de diciembre de 2026 ? Suchiapa, Chiapas</td></tr><tr><td>Repositorio</td><td>github.com/Mario5999/INGENIERIA-DE-DATOS</td></tr><tr><td>Evidencias</td><td>Implementacion/evidencia/ (local; URL p&uacute;blica no localizada)</td></tr></table><div class='rule'></div><p class='footer'>INFORME FINAL &middot; MIRAI ACADEMY</p></main></body></html>""".replace("LOGO", logo)
 
 
 def main() -> None:

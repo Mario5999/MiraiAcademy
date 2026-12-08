@@ -1,0 +1,36 @@
+\section{Pruebas, documentación y despliegue}
+\subsection{Entorno y procedencia de resultados}
+Los resultados de esta sección son históricos. La bitácora integral identifica el 4 de diciembre de 2026, ejecución local en una máquina, API en \texttt{127.0.0.1:8000}, tres bases de desarrollo activas y 20 solicitudes secuenciales por ruta, sin concurrencia. La suite consolidada del 7 de diciembre reportó 53 aprobadas y 0 fallidas. No se volvió a ejecutar al preparar esta versión. El sistema operativo, CPU y RAM del ensayo no están registrados con precisión suficiente y quedan pendientes de confirmar.
+
+\subsection{Cobertura de pruebas}
+La tabla \ref{tab:historico} recupera el desglose completo que constaba en V2 y el registro JUnit. Son casos históricos, no una corrida nueva.
+\begin{table}[htbp]\centering\small\caption{Resultados históricos de validación automatizada}\label{tab:historico}\begin{tabularx}{\textwidth}{p{.30\textwidth}p{.11\textwidth}X}\toprule Bloque & Aprobadas & Evidencia resumida\\\midrule
+Precondición API y tres motores & 1/1 & Readiness antes de los escenarios.\\
+Fase 4: autorización, proyección y recuperación & 5/5 & JWT, inscripción SQL, evento pendiente con Neo4j detenido y recuperación posterior.\\
+Incremento 2: recursos, calificaciones y grafo & 6/6 & Archivos y límites, actividad, entrega grupal idempotente, nota, red y recomendaciones.\\
+Bordes y compensación & 3/3 & Autorización negativa, entrega vencida y compensación del archivo tras fallo Mongo simulado.\\
+Interfaz end-to-end & 12/12 & Flujos de administrador, profesor y estudiante; descarga, entrega y relación visible.\\
+Entrega integrada y proyección en tres motores & 21/21 & 20 respuestas HTTP 201 y un control final de documentos MongoDB y evidencia COLABORO\_CON en Neo4j.\\
+Arranque limpio desde volúmenes nuevos & 5/5 & Esquemas, restricciones documentales y de grafo, y API aislada lista.\\
+\midrule Total & \textbf{53/53} & \textbf{0 fallidas; conteo histórico.}\\
+\bottomrule\end{tabularx}\end{table}
+La bitácora describe que, al detener Neo4j durante una inscripción, PostgreSQL conservó el dato y la proyección quedó pendiente; al restaurar Neo4j, el worker materializó \texttt{INSCRITO\_EN}. El arranque limpio usó volúmenes aislados: 12 tablas y 3 roles sin filas de dominio en PostgreSQL; tres colecciones vacías; cinco constraints de identidad y cero nodos en Neo4j; y readiness correcto en la API aislada. Artefactos: \texttt{validacion\_integral.txt/xml}, \texttt{arranque\_limpio.txt}, \texttt{fase4\_smoke.txt}, \texttt{incremento2\_smoke.txt}, \texttt{borde\_fase4\_smoke.txt} y \texttt{fase5\_browser\_smoke.txt}.
+
+\subsection{Rendimiento y latencia}
+La tabla \ref{tab:latencias} recupera las tres rutas de lectura y la escritura integrada de Fase 6. Se hicieron peticiones secuenciales, con datos y cachés calientes, en el entorno local registrado. La operación integrada combina autorización PostgreSQL, inserci?n de entrega en MongoDB y proyección de colaboración Neo4j; el JSON conserva los agregados y el estado HTTP 201.
+\begin{table}[htbp]\centering\small\caption{Latencia observada en rutas críticas (ms)}\label{tab:latencias}\begin{tabularx}{\textwidth}{P{.40\textwidth}r r r r r}\toprule Operación & n & Promedio & p50 & p95 & Máximo\\\midrule
+\texttt{GET /health/ready} & 20 & 48,05 & 32,83 & 128,68 & 207,94\\
+\texttt{GET /cursos} & 20 & 22,23 & 20,72 & 26,25 & 35,73\\
+\texttt{GET /catálogo/temas} & 20 & 22,02 & 18,89 & 26,17 & 62,40\\
+\texttt{POST /actividades/\{id\}/entregas} (tres motores) & 20 & 52,72 & 52,90 & 66,80 & 80,66\\
+\bottomrule\end{tabularx}\end{table}
+\begin{figure}[htbp]\centering\includegraphics[width=.91\textwidth]{figuras/grafica_latencias_v4.png}\caption{Comparaci?n de p50 y p95 para las cuatro rutas históricas; 20 peticiones secuenciales por ruta.}\label{fig:latencias}\end{figure}
+La entrega integrada presento p95 de 66,80 ms; readiness, 128,68 ms. No son un SLA y no se extrapolan a concurrencia, carga máxima ni producción. El hardware exacto y las observaciones individuales no están disponibles; la figura representa únicamente los percentiles agregados guardados. Fuentes: \texttt{fase6\_integral.txt} y \texttt{latencia\_entrega\_integrada.json}.
+
+\subsection{Recuperación y consistencia}
+El worker se ejecuta como tarea asíncrona dentro del proceso FastAPI y consulta cada 30 segundos. Para eventos SQL, reclama filas pendientes con bloqueo \texttt{SKIP LOCKED}, las marca en procesamiento y usa retroceso exponencial ante fallos; eventos que permanecen procesando por más de dos minutos vuelven a pendiente. Las entregas creadas en MongoDB guardan \texttt{estado\_grafo}, versión e intentos para que el worker reintente la relación Neo4j. La evidencia corresponde a un fallo controlado y su recuperación, no a disponibilidad continua. Los motores no comparten transacción ACID distribuida.
+
+\subsection{Despliegue y reproducci\'on}
+La figura \ref{fig:despliegue} presenta el l\'imite real de Compose: PostgreSQL, MongoDB y Neo4j se ejecutan en contenedores; FastAPI sirve la interfaz desde el host. El c\'odigo fuente est\'a en \href{https://github.com/Mario5999/INGENIERIA-DE-DATOS}{el repositorio Git de Mirai Academy}. El procedimiento reproducible para clonar, configurar, iniciar los motores, verificar el esquema, levantar la API, comprobar salud y detener servicios se encuentra en el Anexo B. La revisi\'on Git exacta asociada a las evidencias hist\'oricas no fue registrada de forma verificable y queda pendiente.
+
+La suite de 53 casos y las mediciones se conservan como resultados hist\'oricos. Los validadores generan datos y archivos locales; repetirlos requiere un entorno de prueba aislado. No forman parte del arranque normal.

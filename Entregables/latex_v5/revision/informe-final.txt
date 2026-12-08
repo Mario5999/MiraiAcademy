@@ -1,0 +1,1026 @@
+                 Universidad Politécnica de Chiapas
+
+      Ingeniería en Tecnologías de la Información e Innovación Digital
+
+
+
+
+                         Mirai Academy
+Plataforma académica con persistencia políglota e integración de PostgreSQL,
+                           MongoDB y Neo4j
+
+
+         Proyecto integrador – Evaluación Pendiente de confirmar
+
+
+                   Estudiante:     Mario Alberto Velazquez Tovilla
+                    Matrícula:     243716
+                     Profesor:     Horacio Irán Solís Cisneros
+                      Materia:     Bases de Datos en la Nube
+              Grupo y periodo:     7B – 2026.C3
+
+
+
+
+        INFORME TÉCNICO DEL PROYECTO INTEGRADOR
+
+               Suchiapa, Chiapas, México – 7 de diciembre de 2026
+
+                      Repositorio del proyecto y evidencias
+Mirai Academy – Proyecto integrador                         Universidad Politécnica de Chiapas
+
+
+Resumen
+   Mirai Academy es una aplicación académica que administra cursos, temas, inscripciones,
+materiales, actividades, entregas, calificaciones y relaciones de colaboración. PostgreSQL con-
+serva entidades y reglas relacionales; MongoDB almacena documentos de recursos y entregas;
+Neo4j representa relaciones académicas y colaborativas. FastAPI expone la API y coordi-
+na operaciones entre motores. La sincronización de proyecciones usa Outbox para permitir
+reintentos ante fallos.
+   Este informe describe los modelos, implementación, operaciones, API e integración, y
+presenta resultados históricos disponibles. La evidencia conserva 53 pruebas aprobadas, una
+medición exploratoria de 20 entregas integradas (p95 de 66,80 ms) y conteos puntuales de
+una muestra ficticia local observada el 7 de diciembre de 2026. No se ejecutó una suite nueva
+para preparar esta edición. La cobertura de hardware, despliegue público y rendimiento
+concurrente permanece sin verificar.
+Palabras clave: bases de datos políglotas, PostgreSQL, MongoDB, Neo4j, FastAPI, Outbox.
+
+
+Índice
+
+Resumen                                                                                      1
+
+1. Propuesta de aplicación                                                                   2
+
+2. Modelado de datos                                                                         3
+
+3. Arquitectura y selección tecnológica                                                      7
+
+4. Implementacion de las tres bases                                                        10
+
+5. Catálogo de operaciones y consultas                                                     11
+
+6. Backend y API REST                                                                      12
+
+7. Aplicacion e integración                                                                13
+
+8. Pruebas, documentación y despliegue                                                     22
+
+9. Conclusiones y continuidad                                                              24
+
+Anexo A. Trazabilidad de los ocho entregables                                              24
+
+Referencias bibliografías                                                                  25
+
+
+                                              1
+Mirai Academy – Proyecto integrador                              Universidad Politécnica de Chiapas
+
+
+1. Propuesta de aplicación
+1.1. Contexto y problemática
+   La administración académica reúne información con estructuras distintas: datos tabulares
+de usuarios, cursos y calificaciones; recursos y entregas con metadatos variables; y relaciones
+que conectan estudiantes, profesores, cursos y temas. Mantener esas vistas requiere coordinar
+persistencia y autorización entre componentes. La guía académica solicita una aplicación que
+integre justificadamente los modelos relacional, documental y de grafos [1]. Mirai Academy
+implementa un prototipo que integra estos casos en una plataforma web.
+
+1.2. Objetivos y alcance
+    El objetivo general es construir una aplicación académica que gestione cursos y activida-
+des mediante una API y tres modelos de almacenamiento coordinados. Los objetivos espe-
+cíficos son administrar identidades y roles, modelar inscripciones y calificaciones, almacenar
+materiales y entregas, representar intereses y colaboraciones, y permitir la recuperación de
+proyecciones mediante eventos pendientes.
+    El alcance comprobado corresponde a una aplicación local de demostración. Incluye auten-
+ticación JWT, gestión académica, materiales, actividades, entregas grupales, calificaciones,
+recomendaciones y consulta de colaboración. No se documenta un despliegue institucional
+público, usuarios reales, analítica de calidad de recomendación ni prueba de carga concurren-
+te.
+
+1.3. Usuarios y necesidades
+   Estudiantes consultan cursos, se inscriben, revisan materiales y entregan actividades in-
+dividualmente o en grupo. Profesores administran cursos asignados, publican actividades,
+revisan entregas y califican. Administradores mantienen temas, prerrequisitos y cuentas. Los
+permisos efectivos dependen del rol y de la relación del usuario con el curso.
+
+1.4. Criterios de aceptación de la propuesta
+   Los identificadores MA-RF se asignaron para este informe; el código no contiene un catá-
+logo institucional de requisitos. “Verificado” indica respaldo en artefactos y bitácoras enume-
+rados, no validación independiente.
+                        Tabla 1: Requisitos funcionales y estado de evidencia
+
+  ID       Requisito    Actor                Criterio                 Evidencia            Estado
+  MA-RF- Registro e ini- Usuario             Perfil y JWT emitido     Auth; log integral   Verificado
+  01     cio de sesión
+  MA-RF- Temas y pre- Admin                  Crear/listar y relacio- Academic; Fase 5      Verificado
+  02     rrequisitos                         nar temas
+  MA-RF- Crear/publicar Profesor             Curso visible en catálo- Academic; Fase 5     Verificado
+  03     cursos                              go
+
+                                                 2
+Mirai Academy – Proyecto integrador                               Universidad Politécnica de Chiapas
+
+
+  ID       Requisito    Actor                Criterio                 Evidencia             Estado
+  MA-RF- Inscribir estu- Estudiante          Inscripción guardada y Fase 4; arranque Verificado
+  04     diantes                             proyectada               limpio
+  MA-RF- Administrar Profesor/inscrito       Archivo permitido; des- Router recursos; UI Verificado
+  05     materiales                          carga autorizada
+  MA-RF- Crear activi- Profesor              Datos SQL y detalle do- Router       recursos; Verificado
+  06     dades                               cumental                 incr. 2
+  MA-RF- Entrega     en Estudiante           Autores elegibles; per- Router entregas; la- Verificado
+  07     equipo                              sistencia integrada      tencia
+  MA-RF- Calificar       Profesor asignado   Nota       válida   por Router       entregas; Verificado
+  08     entrega                             alumno/actividad         incr. 2
+  MA-RF- Recomendar Estudiante               Cursos sugeridos por re- Insights; incr. 2     Verificado
+  09     cursos                              laciones
+  MA-RF- Consultar co- Usuario autorizado    Relaciones derivadas de Fase 5; Neo4j          Verificado
+  10     laboraciones                        coautoría
+  MA-RF- Gestionar       Admin               Cambio de estado auto- Academic; Fase 5        Verificado
+  11     cuentas                             rizado
+  MA-RF- Recuperar       Worker/API          Reintento de evento Smoke de Fase 4            Verificado
+  12     proyecciones                        pendiente                                      en       es-
+                                                                                            cenario
+                                                                                            registrado
+
+
+
+2. Modelado de datos
+2.1. Modelo conceptual común
+   El dominio conecta usuarios con perfiles de estudiante y profesor. Los profesores crean
+cursos; los cursos cubren temas, publican actividades y materiales; estudiantes se inscriben y
+entregan actividades; las entregas pueden incluir coautores y se califican por estudiante. Los
+temas pueden enlazarse mediante prerrequisitos. El modelo conceptual representa el dominio,
+no claves foraneas entre motores.
+
+2.2. Modelo relacional
+   El DDL define 12 tablas: rol, usuario, estudiante, profesor, curso, tema, curso_tema,
+inscripción, profesor_curso, actividad, calificación y outbox_evento. Perfiles de
+estudiante y profesor son relaciones 1:1 mediante PK compartida; profesor-curso, curso-tema
+y estudiante-curso son N:M resueltas con tablas de enlace. Curso tiene un profesor creador y
+puede tener otros profesores asignados. Las FK, acciones de borrado, restricciones UNIQUE
+y CHECK e índices estan en el DDL y el diccionario. calificación.entrega_id apunta
+logicamente a un ObjectId Mongo, y outbox_evento.entidad_id es polimórfico: ninguno es
+FK SQL.
+
+
+
+
+                                                 3
+Mirai Academy – Proyecto integrador                                                                    Universidad Politécnica de Chiapas
+
+
+
+
+                                              Modelo conceptual común del dominio
+
+
+                                                      Estudiante                                                 Profesor
+                 Usuario         perfil 1:1    perfil académico   perfil 1:1                            perfil docente
+       rol, estado
+
+
+
+
+                                                              inscripción N:M               docencia
+
+
+
+                                                                                                          prerrequisito entre temas
+                                                         Curso                                                     Tema
+                                                                                    temas N:M
+                                               publicación, docentes                                    catálogo, prerrequisitos
+
+
+
+                                                                                    actividad
+                                 material
+
+
+
+
+                 Material                          Entrega y nota                                               Actividad
+       recurso del curso                       coautores, evaluación                                    instrucciones, rúbrica
+                                                                                    entregas
+
+
+
+
+                            Figura 1: Modelo conceptual del dominio Mirai Academy.
+
+
+
+
+                                                                                4
+                                                                                                                                                   Mirai Academy – Proyecto integrador
+           Modelo relacional PostgreSQL: 12 tablas, PK y FK
+                                                                  1:1
+                                                                     estudiante                        tema
+                                                                     PK/FK usuario_id                  PK tema_id
+                                    usuario                          nombre, apellido                  UNIQUE slug
+    rol
+                                    PK usuario_id
+    PK rol_id                1:N
+                                    FK rol_id
+    UNIQUE nombre; CHECK
+                                    UNIQUE index LO-
+    rol
+                                    WER(correo)
+
+                                                                  1:1profesor
+                                                                                                                     1:N
+                                                                     PK/FK usuario_id
+                                                                     nombre, apellido
+
+                                              1:N
+                                    curso                                          1:N              1:N
+                                    PK curso_id                                                        curso_tema
+                                                               1:N profesor_curso
+                                    FK creado_por ->profesor         PK/FK profesor_id                 PK/FK curso_id
+                                    UNIQUE slug; CHECK               PK/FK curso_id                    PK/FK tema_id
+5
+
+
+
+
+                                    estado
+
+
+
+                                                 1:N
+                                                                                          1:N
+                                                                     calificacion
+
+
+
+
+                                                                                                                                                   Universidad Politécnica de Chiapas
+                              1:N                                    PK calificacion_id                outbox_evento
+    inscripcion                     actividad
+                                                                     FK estudiante, actividad,         PK evento_id
+    PK inscripcion_id       1:N     PK actividad_id              1:N evaluador                         entidad_id polimorfico; sin
+    FK estudiante, curso            FK curso, creado_por
+                                                                     CHECK nota 0..10; UNI-            FK
+    UNIQUE estudiante + cur-        CHECK ponderacion
+                                                                     QUE pareja                        payload JSONB; indice
+    so                              0..100
+                                                                     entrega_id ->Mongo (logi-         parcial pendiente
+                                                                     ca)
+
+
+                Asociaciones N:M: profesor–curso mediante profesor_curso; curso–tema mediante curso_tema; estudiante–curso mediante inscripcion.
+                calificacion.entrega_id es referencia logica a MongoDB; outbox_evento.entidad_id es UUID polimorfico; no son FK SQL.
+
+
+           Figura 2: Diagrama entidad-relacion con las 12 tablas, PK/FK y cardinalidades derivadas del esquema SQL.
+Mirai Academy – Proyecto integrador                                                  Universidad Politécnica de Chiapas
+
+
+   El diccionario campo por campo se entrega en Diccionario_PostgreSQL.md. Las referen-
+cias MongoDB y Neo4j se describen por separado, como vinculos lógicos y proyecciones, no
+como FK SQL.
+
+2.3. Modelo documental
+   MongoDB contiene las colecciones materiales, actividades y entregas, con validadores
+JSON Schema e índices declarados en el script de inicialización. Los UUID vinculan curso,
+actividad y usuarios con las entidades maestras PostgreSQL, pero la integridad referencial
+entre motores se valida en backend. Los documentos anidan archivos, recursos, rubricas,
+coautores, comentarios, estado de proyección y calificaciones espejo. Los binarios estan en
+uploads/; el diccionario y los ejemplos ficticios se encuentran en Diccionario_MongoDB.md.
+
+
+                                      Colecciones MongoDB y referencias lógicas
+
+
+
+
+                         materiales                                 actividades                       entregas
+            ObjectId; curso UUID                       _id = actividad_id SQL           ObjectId; UUIDs lógicos
+            archivo embebido           UUID compartido recursos y rúbrica               coautores; estado_grafo
+                                                                                        calificaciones espejo
+
+
+
+
+                                                                     actividad SQL
+                                                                                                       coautores
+
+
+
+
+                                                                    PostgreSQL                          Neo4j
+                                                        autoridad de datos              proyección COLABORO_CON
+
+
+
+
+        Figura 3: Colecciones MongoDB y referencias UUID lógicas entre motores.
+
+
+2.4. Modelo de grafos
+   Neo4j implementa nodos Estudiante, Profesor, Curso y Tema. Se verificaron las direccio-
+nes: Estudiante a Curso por INSCRITO_EN; Curso a Tema por TRATA_SOBRE; Estudiante a
+Tema por INTERESADO_EN; Profesor a Tema por DOMINA_TEMA; y Tema prerrequisito a Tema
+avanzado por PRERREQUISITO_DE. COLABORO_CON conecta un par de estudiantes de manera
+simétrica; su consulta no depende de orientacion semantica. Las cinco constraints cubren iden-
+tidad de Estudiante, Profesor y Curso, y tema por ID y slug. No hay constraint de existencia
+de propiedades ni de relaciones. El diccionario de nodos, relaciones, propiedades conocidas
+e identidad esta en Diccionario_Neo4j.md; las consultas representativas se catalogan en
+Catalogo_Consultas.md.
+
+
+                                                                             6
+Mirai Academy – Proyecto integrador                                     Universidad Politécnica de Chiapas
+
+
+                 Relaciones Neo4j implementadas
+
+
+          INSCRITO_EN :Curso TRATA_SOBRE
+   :Estudiante                             :Tema
+   usuario_id    curso_id, nombre, slug tema_id, slug
+
+
+                                                      PRERREQUISITO_DE
+
+
+     :Profesor                                    :Tema
+                    INTERESADO_EN
+                   :Estudiante A :Estudiante B
+    usuario_id       DOMINA_TEMA
+                  COLABORO_CON            tema_id, slug
+                                  (par simetrico)
+
+    Estudiante->Curso; Curso->Tema; Estudiante->Tema; Profesor->Tema; Tema prerrequisito->Tema avanzado.
+    COLABORO_CON conecta estudiantes en pares; la consulta no depende de la orientacion interna de la relacion.
+
+
+Figura 4: Etiquetas y direcciones de relaciones contrastadas con las consultas Cypher del
+backend.
+
+2.5. Reglas de integridad
+   PostgreSQL es autoridad de identidad, roles, inscripción, asignación académica y califi-
+caciones. El backend comprueba estado del usuario, autorización, elegibilidad de coautores,
+fecha de la actividad y suma de ponderaciones. MongoDB valida forma, tipos y tamanos
+declarados; UUID referenciales se validan en la aplicación. Neo4j mantiene proyecciones y
+Outbox reintenta propagacion. La prevencion de ciclos de prerrequisitos también se aplica
+en el backend. La matriz distingue restricciones de motor de validaciones de aplicación en
+Matriz_Integridad.md.
+
+
+3. Arquitectura y selección tecnológica
+3.1. Arquitectura general
+   El frontend se comunica por REST con el backend FastAPI. El backend aplica autenti-
+cación JWT, reglas de negocio y repositorios que usan los drivers PostgreSQL, MongoDB
+y Neo4j. Docker Compose levanta los motores con volumenes persistentes; frontend, API
+y archivos se ejecutan o almacenan en el host Windows. La tarea Outbox se inicia dentro
+del ciclo de vida del proceso FastAPI. Los motores y herramientas se documentan en sus
+manuales oficiales [2, 3, 4, 5, 6, 7, 8, 9].
+
+3.2. Autoridad por dato y consistencia
+   PostgreSQL es fuente de verdad para identidad, roles, cursos, inscripciones, actividades
+y calificaciones. MongoDB mantiene materiales, detalle variable de actividad, entregas y
+espejo documental de notas. Neo4j conserva proyecciones para recomendaciones y relaciones
+de colaboración. Los UUID compartidos no crean una transacción distribuida.
+
+
+                                                       7
+Mirai Academy – Proyecto integrador                                                               Universidad Politécnica de Chiapas
+
+
+
+
+                                  Arquitectura general y límites de ejecución
+
+                                                                                                               PostgreSQL
+                                                                                                      puerto 5433
+                                                                                                      volumen persistente
+
+                                                                                     psycopg
+
+
+                                                   FastAPI en host
+            Frontend web                  REST + JWT
+      HTML / CSS / JS           HTTP      servicios y repositorios                                             MongoDB
+                                          worker Outbox                              pymongo
+                                                                                                      puerto 27018
+                                                                                                      volumen persistente
+
+
+
+
+                                                                                 neo4j driver
+                                                         archivos
+                                                                                                                  Neo4j
+                                                                                                      7475 y 7688
+                                                                                                      volumen persistente
+                                                   uploads en host
+                                          archivos locales
+
+
+
+
+                   Figura 5: Componentes de Mirai Academy y límites de ejecución.
+
+
+
+
+                                          Autoridad de datos y proyecciones
+
+
+
+
+                   PostgreSQL                                        MongoDB                                                   Neo4j
+      usuarios y matrículas            UUID / evento materiales y entregas                      proyeccion   intereses y prerrequisitos
+      cursos y actividades                           detalle de actividad                                    red de colaboración
+      notas y Outbox                                 espejo de notas
+
+
+
+
+                                          Outbox                                           estado de entrega
+
+
+
+
+                                                                Worker / servicios
+                                                      eventos y reintentos
+
+
+
+
+               Figura 6: Autoridad y proyecciones entre los modelos de persistencia.
+
+
+
+                                                                             8
+Mirai Academy – Proyecto integrador                         Universidad Politécnica de Chiapas
+
+
+              Despliegue local verificado en Docker Compose
+
+             Host Windows                        Contenedor PostgreSQL 16.16
+  Frontend + FastAPI                        5433 127.0.0.1:5433 ->5432
+  http://127.0.0.1:8000; REST + JWT              Volumen miraiacademy_postgres_data
+  Worker Outbox como tarea async en FastAPI
+                                            27018
+                        archivos
+                                                    Contenedor MongoDB 8.0.38
+ Archivos locales: uploads/
+                                          7688      127.0.0.1:27018 ->27017
+ Metadatos de materiales/entregas en MongoDB
+                                                    Volumen miraiacademy_mongo_data
+
+
+      Docker Compose
+      Puertos publicados solo en loopback    Contenedor Neo4j 5.26.32 Community
+      Volumenes nombrados por motor          127.0.0.1:7475 ->7474 HTTP; 7688 ->7687 Bolt
+                                             Volumen miraiacademy_neo4j_data
+
+
+
+
+      Figura 7: Despliegue local: motores en contenedores y frontend/API en el host.
+
+
+3.3. Recuperacion mediante Outbox
+   El evento derivado del cambio SQL se inserta en outbox_evento dentro de la misma
+transacción PostgreSQL. La API intenta proyectarlo inmediatamente. El worker, una tarea
+asíncrona del proceso FastAPI, consulta cada 30 segundos; reclama hasta 20 filas con FOR
+UPDATE SKIP LOCKED; marca las filas procesando; reintenta con retroceso exponencial hasta
+900 segundos; y devuelve a pendiente eventos que llevan mas de dos minutos procesando. Para
+entregas cuyo documento maestro esta en MongoDB, el documento conserva estado_grafo,
+versión e intentos. La evidencia de fallo y recuperación se resume en la Seccion 8.4.
+
+3.4. Seleccion de motores
+   La seleccion responde a la correspondencia entre modelo y operaciones implementadas, no
+a una comparación de benchmarks.
+
+
+
+
+                                              9
+Mirai Academy – Proyecto integrador                           Universidad Politécnica de Chiapas
+
+
+                  Tabla 2: Justificacion de seleccion y alternativas viables
+ Motor           Necesidad del proyecto                   Alternativa y criterio
+ PostgreSQL      Entidades académicas relacionadas, MySQL/MariaDB cubren el modelo re-
+                 FK, transacciones y Outbox.             lacional; SQLite sirve para una aplica-
+                                                         ción local menor. No se afirma una ven-
+                                                         taja de rendimiento medida.
+ MongoDB         Materiales, detalle de actividad y en- JSONB en PostgreSQL reduce moto-
+                 tregas con estructuras documentales.    res, aunque en este proyecto los agre-
+                                                         gados usan colecciones con validadores
+                                                         propios.
+ Neo4j           Recorridos de intereses, prerrequisitos Tablas de enlace y consultas recursivas
+                 y colaboración.                         pueden expresar relaciones; el grafo ha-
+                                                         ce explicitos nodos y caminos usados
+                                                         por la API.
+
+
+
+4. Implementacion de las tres bases
+4.1. PostgreSQL
+   Docker Compose fija PostgreSQL 16.16. El DDL inicializa el esquema miraiacademy, 12
+tablas y tres roles. Las PK/FK, UNIQUE y CHECK, índices y nulabilidad se encuentran en
+el diccionario. Entre las reglas comprobables: correo único por índice sobre LOWER(correo),
+slug único, pareja estudiante-curso única, nota de 0 a 10, ponderacion individual de 0 a 100,
+e índice parcial para eventos pendientes de Outbox. La suma de ponderaciones activas se
+valida en la API, no mediante CHECK entre filas. outbox_evento almacena el evento dentro
+de la transacción PostgreSQL que origina el cambio. La instantanea local de solo lectura del
+7 de diciembre de 2026 contabilizo 41 filas.
+
+4.2. MongoDB
+   Compose fija MongoDB 8.0.38. El script inicializa tres colecciones con validadores JSON
+Schema estrictos e índices. Materiales, actividades y entregas mantienen documentos con
+referencias UUID lógicas a entidades maestras SQL; MongoDB no impone claves foraneas
+hacia PostgreSQL. Los archivos permitidos son PDF, DOCX, PPTX, TXT, MD, ZIP, PNG y
+JPG, con máximo de 10,000,000 bytes; el backend comprueba extension, MIME y contenido.
+Los binarios se guardan bajo uploads/ en el host. La muestra local observada contenia dos
+materiales, una actividad y una entrega.
+
+4.3. Neo4j
+   Compose fija Neo4j 5.26.32 Community. El script declara cinco constraints de unicidad: IDs
+de Estudiante, Profesor, Curso y Tema, y slug de Tema. No se declara existencia obligatoria
+de propiedades ni constraint para relaciones. Las proyecciones usan MERGE; la dirección de
+
+                                              10
+Mirai Academy – Proyecto integrador                             Universidad Politécnica de Chiapas
+
+
+las relaciones se documenta en el modelo de grafos. La instantanea local observo 11 nodos y
+13 relaciones.
+
+4.4. Carga inicial y estado posterior
+
+                      Tabla 3: Estados observados en ambientes distintos
+ Motor             Arranque limpio aislado                  Muestra local poblada (7-dic-2026)
+ PostgreSQL        12 tablas, 3 roles y cero filas de domi- 12 tablas; 41 filas totales
+                   nio
+ MongoDB           3 colecciones, 0 documentos              3 colecciones; 4 documentos
+ Neo4j             5 constraints, 0 nodos                   11 nodos; 13 relaciones
+
+   El estado inicial procede de evidencia histórica de reconstruccion aislada; la muestra po-
+blada se consulto en modo de solo lectura. Son ambientes distintos, no una secuencia an-
+tes/despues de los mismos volumenes. Fuentes: arranque_limpio.txt y conteos_snapshot_2026-12-07.t
+La preparacion de esta edicion no borro ni modifico volumenes.
+
+
+5. Catálogo de operaciones y consultas
+   Los identificadores S, D, Q y O se asignaron para documentación; no son IDs embebidos
+en el software. Las sentencias describen patrones del código y bitácoras. Salvo evidencia
+concreta, no se declaran transcripciones literales ejecutadas.
+                           Tabla 4: Operaciones representativas por motor
+
+  ID       Objetivo          Patrón documentado                                Verificación
+  S01      Inscripción       Consulta por estudiante y curso; pareja única.     DDL y Fase 4
+  S02      Calificación      Upsert por estudiante y actividad; nota entre 0 y Evidencia incremen-
+                             10.                                                to 2
+  S03      Outbox            Reclamo ordenado con FOR UPDATE SKIP LOCKED. Código y Fase 4
+  D01      Material          Búsqueda por _id; esquema validado.                MongoDB y UI
+  D02      Entregas          Filtro por actividad y orden de fecha descendente. Evidencia incremen-
+                                                                                to 2
+  D03      Reintento         Filtro de estado de proyección pendiente/error.    Worker y Outbox
+  Q01      Cursos inscritos  Camino Estudiante–INSCRITO_EN–Curso.               Fase 4
+  Q02      Colaboración      Recorrido COLABORO_CON; escritura con MER- Fase 5 / incremento
+                             GE idempotente.                                    2
+  Q03      Prerrequisitos    Recorrido de longitud variable sobre PRERREQUI- Código; salida no ar-
+                             SITO_DE.                                           chivada
+  O01      Entrega integrada SQL valida; MongoDB almacena; Neo4j proyecta. 20 muestras; eviden-
+                                                                                cia latencia
+  O02      Recuperación      Worker reintenta evento pendiente y actualiza pro- Smoke Fase 4
+                             yección.
+
+
+  Las consultas exactas se contrastan en backend y scripts; los parámetros, restricciones
+
+                                                11
+Mirai Academy – Proyecto integrador                           Universidad Politécnica de Chiapas
+
+
+y casos negativos están en Catalogo_Consultas.md. Los recorridos Q01–Q03 son patrones
+documentados, no resultados adjuntos salvo las fases indicadas.
+
+
+6. Backend y API REST
+6.1. Arquitectura del backend
+   FastAPI organiza routers, esquemas de entrada/salida, servicios y repositorios. Los rou-
+ters aplican dependencias de autenticación y roles; los servicios coordinan reglas y acceso a
+motores mediante drivers. OpenAPI describe el contrato disponible en /docs. La aplicación
+expone /health/live y /health/ready.
+
+6.2. Catálogo de endpoints
+   La tabla resume grupos documentados en los routers; respuestas negativas dependen de
+las condiciones de negocio y el contrato activo.
+                     Tabla 5: Grupos de rutas REST y respuestas documentadas
+
+   Método         Endpoint                Rol              Motores               HTTP
+   POST/GET       /auth/registro,       Público/usuario    PostgreSQL        200, 201,
+                  /auth/login, /auth/me                                      401, 422
+   GET/POST       /temas                Admin            PostgreSQL, Neo4j   200, 201,
+                                                                             403, 422
+   GET/POST   /cursos                   Público/Prof.    PostgreSQL          200, 201,
+                                                                             403, 422
+   POST       Publicar curso; inscribir Prof./Est.       PostgreSQL; Outbox; 200, 201,
+                                                         Neo4j               403, 404, 409
+   GET/PATCH  /admin/usuarios           Admin            PostgreSQL          200, 403,
+                                                                             404, 422
+   POST/GET   Materiales y descarga     Prof./inscrito   MongoDB; archivos   200, 201,
+                                                                             403, 404, 422
+   POST/GET   Actividades               Prof./autorizado PostgreSQL; MongoDB 200, 201,
+                                                                             403, 422
+   POST/GET   Entregas                  Est./Prof.       PostgreSQL;         200, 201,
+                                                         MongoDB; Neo4j      403, 404,
+                                                                             422, 503
+   POST/PATCH Calificar entrega         Prof. asignado   PostgreSQL;         200, 403,
+                                                         MongoDB/Outbox      404, 422
+   GET        Recomendaciones y         Est./usuario     Neo4j; PostgreSQL   200, 401,
+              colaboración              auth.                                403, 404
+   GET        Salud live/readiness      Público local    API/tres motores    200
+
+
+   Abreviaturas: Prof., profesor; Est., estudiante; auth., usuario autenticado. Las rutas y es-
+quemas JSON detallados se encuentran en Catalogo_API.md. Los codigos listados dependen
+del escenario. Se omiten secretos. La lista permitida de archivos incluye PDF, DOCX, PPTX,
+TXT, MD, ZIP, PNG y JPG, con maximo de 10,000,000 bytes y validacion de extension, MI-
+
+                                                12
+Mirai Academy – Proyecto integrador                                                            Universidad Politécnica de Chiapas
+
+
+ME y contenido. La descarga requiere inscripcion o asignacion docente. La autenticacion usa
+JWT Bearer HS256 con expiracion configurable (120 minutos en la configuracion documen-
+tada); las contrasenas se almacenan mediante hash Argon2. El secreto JWT no aparece en
+este informe.
+
+
+7. Aplicacion e integración
+7.1. Entrega grupal integrada
+   El estudiante inicia sesion, selecciona curso y actividad, e indica coautores. El backend
+valida en PostgreSQL la identidad, el rol, la inscripción vigente, el estado de la actividad,
+la fecha límite y que los coautores esten activos e inscritos. La entrega se guarda como
+documento en MongoDB y el backend intenta proyectar la colaboración a Neo4j. Si la pro-
+yección falla, el documento conserva estado durable para el worker. El profesor consulta
+la entrega y registra calificaciones; PostgreSQL conserva la nota oficial y Outbox actua-
+liza el espejo documental. La evidencia histórica de V2 identifica, como ejemplo ficticio,
+
+                                       Secuencia de entrega grupal (flujo verificado)
+
+                                                                            PostgreSQL
+                                                                     actividad e inscripcion
+                                                          valida
+              Frontend                      FastAPI
+        selecciona autores   POST   JWT, rol, formato
+
+
+
+                                                        si procede
+
+                                                                             MongoDB                                  Neo4j
+                                                                                                 proyecta
+                                                                     inserta entrega                        MERGE colaboracion
+
+
+
+
+                                                                                                                      actualiza
+
+
+
+
+                                                                                                                   MongoDB
+                                                                                                            estado sincronizado
+
+
+
+
+      Figura 8: Secuencia de entrega grupal contrastada con las rutas implementadas.
+
+la actividad UUID 6 7 7 c 8 4 4 e - f 1 2 d- 4 2 4 1- a 6 7 b- c 2 4 4 e 0 e 7 d 8 e 2, los estudiantes Ana
+d41c1916-9b85-4aa9-9b92-c01f9729232b y Bruno 98d521f6-4c43-432e-b7b4-ceb688c41877,
+la entrega Mongo 6b16f3e906506d91c3e82845 y notas 9.25 y 8.75. Es un registro ficticio
+histórico, distinto de la captura limpia actual; no se afirma que estos objetos sigan en los
+volumenes presentes. La bitácora Fase 6 registro 20 respuestas HTTP 201 y verificación de
+documentos y relaciones, sin conservar un cuerpo HTTP individual por muestra. La prue-
+ba de navegador reporto entrega grupal y visibilidad en la red docente; no se conserva una
+
+                                                                     13
+Mirai Academy – Proyecto integrador                    Universidad Politécnica de Chiapas
+
+
+
+
+Figura 9: Panel docente con entrega grupal, calificación de equipo y acceso a la red de
+colaboración. Captura original del conjunto ficticio de demostración.
+
+
+
+
+                                          14
+Mirai Academy – Proyecto integrador                        Universidad Politécnica de Chiapas
+
+
+captura independiente del formulario de envio.
+
+7.2. Recomendaciones y colaboración
+   La API combina relaciones de intereses, cursos y temas con datos académicos autorizados.
+Neo4j aporta recorridos y PostgreSQL conserva autoridad para cursos e inscripciones. La
+evidencia confirma rutas y escenarios reportados, pero no mide precision de recomendaciones
+con usuarios reales.
+
+
+
+
+Figura 10: Recomendaciones del estudiante en escritorio, con datos ficticios de demostración.
+
+
+7.3. Administracion académica
+   Inscripcion, temas, prerrequisitos, cursos, materiales y actividades se gestionan desde
+los routers académicos y de recursos. La autorización se decide en backend. Los intere-
+ses, el dominio temático, la cobertura curricular y los prerrequisitos se proyectan al grafo
+mediante los mecanismos implementados. Las ocho capturas originales se encuentran en
+Implementacion/evidencia/fase5_capturas/; los nombres y viewports se registraron en
+capturas_limpias.txt. Las cuentas visibles son ficticias. Las figuras 9–18 documentan vis-
+tas de profesor, estudiante y administrador, tanto de escritorio como móviles. La bitácora
+reporto ancho de contenido de 390 px para los viewports móviles; algunas vistas desktop
+registraron desplazamiento horizontal de 15 px, por lo que la prueba no permite declarar
+
+                                             15
+Mirai Academy – Proyecto integrador              Universidad Politécnica de Chiapas
+
+
+
+
+Figura 11: Recomendaciones en view-        Figura 12: Red de colaboración en view-
+port de 390 px.                            port de 390 px.
+
+
+
+
+                                      16
+Mirai Academy – Proyecto integrador                       Universidad Politécnica de Chiapas
+
+
+
+
+        Figura 13: Administracion de temas desde la interfaz del rol administrador.
+
+
+
+
+                                            17
+Mirai Academy – Proyecto integrador               Universidad Politécnica de Chiapas
+
+
+
+
+Figura 14: Administracion de temas en        Figura 15: Recomendaciones en view-
+viewport de 390 px.                          port de 390 px.
+
+
+
+
+                                        18
+Mirai Academy – Proyecto integrador                                                            Universidad Politécnica de Chiapas
+
+
+
+                               Recuperación Outbox (fallo y reintento)
+
+                                                                                                    Worker
+                                                                                         claim SKIP LOCKED
+
+                                                                           claim
+
+                    API                    PostgreSQL
+                          COMMIT
+       transaccion SQL             dato + evento atomico
+
+                                                                                              error; queda pendiente
+
+
+
+
+                                                                                                     Neo4j
+                                        procesado al recuperar
+                                                                                         no disponible
+
+
+
+                                                                      espera/reintenta
+
+
+                                          Worker retry
+                                   relee pendiente
+
+
+
+
+          Figura 16: Persistencia y recuperación de proyecciones mediante Outbox.
+
+
+
+
+      Figura 17: Detalle de la red de colaboración y las entregas en el panel docente.
+
+
+                                                                 19
+Mirai Academy – Proyecto integrador                        Universidad Politécnica de Chiapas
+
+
+
+
+                          Figura 18: Panel de cursos del profesor.
+
+
+
+
+                                            20
+Mirai Academy – Proyecto integrador                    Universidad Politécnica de Chiapas
+
+
+ausencia total de overflow en todos los escritorios.
+
+
+
+
+                                              21
+Mirai Academy – Proyecto integrador                            Universidad Politécnica de Chiapas
+
+
+8. Pruebas, documentación y despliegue
+8.1. Entorno y procedencia de resultados
+   Los resultados de esta sección son históricos. La bitácora integral identifica el 4 de di-
+ciembre de 2026, ejecución local en una máquina, API en 127.0.0.1:8000, tres bases de
+desarrollo activas y 20 solicitudes secuenciales por ruta, sin concurrencia. La suite consolida-
+da del 7 de diciembre reporto 53 aprobadas y 0 fallidas. No se volvio a ejecutar al preparar
+esta versión. El sistema operativo, CPU y RAM del ensayo no estan registrados con precision
+suficiente y quedan pendientes de confirmar.
+
+8.2. Cobertura de pruebas
+   La tabla 6 recupera el desglose completo que constaba en V2 y el registro JUnit. Son
+casos históricos, no una corrida nueva. La bitácora describe que, al detener Neo4j duran-
+
+                  Tabla 6: Resultados históricos de validacion automatizada
+ Bloque                            Aprobadas   Evidencia resumida
+ Precondicion API y tres moto-     1/1         Readiness antes de los escenarios.
+ res
+ Fase 4: autorización, proyec-     5/5         JWT, inscripción SQL, evento pendiente con Neo4j
+ ción y recuperación                           detenido y recuperación posterior.
+ Incremento 2: recursos, califi-   6/6         Archivo y límites, actividad, entrega grupal idem-
+ caciones y grafo                              potente, nota, red y recomendaciones.
+ Bordes y compensación             3/3         Autorizacion negativa, entrega vencida y compen-
+                                               sación del archivo tras fallo Mongo simulado.
+ Interfaz end-to-end               12/12       Flujos de administrador, profesor y estudiante; des-
+                                               carga, entrega y relacion visible.
+ Entrega integrada y proyec- 21/21             20 respuestas HTTP 201 y un control final de docu-
+ ción en tres motores                          mentos MongoDB y evidencia COLABORO_CON
+                                               en Neo4j.
+ Arranque limpio desde volu- 5/5               Esquemas, restricciones documentales y de grafo, y
+ menes nuevos                                  API aislada lista.
+ Total                             53/53       0 fallidas; conteo histórico.
+
+
+te una inscripción, PostgreSQL conservo el dato y la proyección quedo pendiente; al res-
+taurar Neo4j, el worker materializo INSCRITO_EN. El arranque limpio uso volumenes aisla-
+dos: 12 tablas y 3 roles sin filas de dominio en PostgreSQL; tres colecciones vacías; cin-
+co constraints de identidad y cero nodos en Neo4j; y readiness correcto en la API aisla-
+da. Artefactos: validacion_integral.txt/xml, arranque_limpio.txt, fase4_smoke.txt,
+incremento2_smoke.txt, borde_fase4_smoke.txt y fase5_browser_smoke.txt.
+
+
+
+                                                22
+Mirai Academy – Proyecto integrador                           Universidad Politécnica de Chiapas
+
+
+8.3. Rendimiento y latencia
+   La tabla 7 recupera las tres rutas de lectura y la escritura integrada de Fase 6. Se hicie-
+ron peticiones secuenciales, con datos y cachés calientes, en el entorno local registrado. La
+operación integrada combina autorización PostgreSQL, insercion de entrega en MongoDB y
+proyección de colaboración Neo4j; el JSON conserva los agregados y el estado HTTP 201. La
+
+                     Tabla 7: Latencia observada en rutas criticas (ms)
+ Operacion                               n    Promedio      p50      p95    Maximo
+GET /health/ready                        20        48,05   32,83   128,68    207,94
+GET /cursos                              20        22,23   20,72    26,25     35,73
+GET /catálogo/temas                      20        22,02   18,89    26,17     62,40
+POST /actividades/{id}/entregas          20        52,72   52,90    66,80     80,66
+(tres motores)
+
+
+
+
+Figura 19: Comparacion de p50 y p95 para las cuatro rutas históricas; 20 peticiones secuen-
+ciales por ruta.
+
+entrega integrada presento p95 de 66,80 ms; readiness, 128,68 ms. No son un SLA y no se ex-
+trapolan a concurrencia, carga máxima ni produccion. El hardware exacto y las observaciones
+individuales no estan disponibles; la figura representa unicamente los percentiles agregados
+guardados. Fuentes: fase6_integral.txt y latencia_entrega_integrada.json.
+
+8.4. Recuperacion y consistencia
+   El worker se ejecuta como tarea asíncrona dentro del proceso FastAPI y consulta cada 30
+segundos. Para eventos SQL, reclama filas pendientes con bloqueo SKIP LOCKED, las marca
+
+                                              23
+Mirai Academy – Proyecto integrador                         Universidad Politécnica de Chiapas
+
+
+en procesamiento y usa retroceso exponencial ante fallos; eventos que permanecen procesando
+por mas de dos minutos vuelven a pendiente. Las entregas creadas en MongoDB guardan
+estado_grafo, versión e intentos para que el worker reintente la relacion Neo4j. La evidencia
+corresponde a un fallo controlado y su recuperación, no a disponibilidad continua. Los motores
+no comparten transacción ACID distribuida.
+
+8.5. Despliegue y reproduccion
+   La figura 7 muestra el límite real de Compose: los contenedores son los motores; frontend y
+FastAPI corren en el host Windows. Compose fija PostgreSQL 16.16 (host 5433), MongoDB
+8.0.38 (27018) y Neo4j 5.26.32 Community (7475/7688); cada motor usa volumen nombrado
+y los puertos se enlazan a loopback. Los archivos se almacenan en uploads/ del host. El
+procedimiento completo esta en Manual_Despliegue.md. Repositorio: https://github.com
+/Mario5999/INGENIERIA-DE-DATOS. La revisión Git que corresponde exactamente a las
+evidencias históricas no se archivo de forma verificable; no se atribuye el hash del checkout
+anterior.
+   Comando de reproduccion histórico desde PowerShell, con Docker, dependencias y servicios
+preparados:
+
+backend/.venv/Scripts/python.exe Implementacion/evidencia/validar_integral.py
+
+Se documenta el comando, pero no se ejecuto en esta edicion. Las bitácoras advierten que
+las validaciones agregan datos smoke al entorno principal; repetirlas requiere un entorno
+desechable o una copia aislada. No se ejecutaron pruebas ni se alteraron datos al editar este
+informe.
+
+
+9. Conclusiones y continuidad
+   Mirai Academy demuestra la coordinación de tres modelos de persistencia en un flujo
+académico: datos relacionales como autoridad, documentos para cargas variables y grafo
+para relaciones navegables. La integración de entregas y Outbox muestran una estrategia de
+recuperación que reconoce la consistencia eventual entre motores.
+   La evidencia disponible respalda una suite histórica de 53 aprobaciones, arranque aislado
+y una medición secuencial acotada. Los conteos describen una muestra ficticia puntual. Para
+mayor reproducibilidad conviene asociar un commit limpio a las evidencias, consolidar el
+inventario de hardware, exportar el contrato OpenAPI y archivar salidas por consulta. La
+cobertura institucional y el rendimiento concurrente permanecen sin verificar.
+
+
+Anexo A. Trazabilidad de los ocho entregables
+
+
+
+                                             24
+Mirai Academy – Proyecto integrador                                     Universidad Politécnica de Chiapas
+
+                                     Tabla 8: Trazabilidad documental y estado
+
+      Entregable          Criterio              Fuente/evidencia              Estado
+      1. Propuesta      Problema y              Contexto; MA-RF               Parcial; contexto pendiente
+                        objetivos
+      2. Modelado       Modelos e               DDL; validadores; diagramas Propiedades Neo4j
+                        integridad                                          pendientes
+      3. Arquitectura   Componentes y           Compose; FastAPI            Documentado
+                        decisiones
+      4. Implementación Motores y carga         Scripts; arranque; conteos    Evidencia histórica
+      5. Consultas      SQL, MongoDB,           Repositorios; bitácoras       Parcial; salidas selectivas
+                        Cypher
+      6. Backend/API    REST y                  FastAPI; OpenAPI              Códigos por escenario
+                        validaciones
+      7. Integración    Flujo entre             Fases 5/6; evidencias         Muestra ficticia
+                        motores
+      8. Pruebas y      Resultados y            53 pruebas; latencia;         Parcial; hardware pendiente
+      despliegue        reproducción            Compose
+
+
+      Revision documental: se conservan los informes V2 y V3. La revision Git exacta asociada a la evi-
+dencia historica no quedo registrada de forma verificable; no se atribuye el hash del checkout anterior. Iden-
+tificador de evaluacion y URL publica especifica de evidencias: Pendiente de confirmar. Evidencias locales:
+Implementacion/evidencia/.
+
+
+Referencias bibliografías
+[1]    Universidad Politecnica de Chiapas. Guía del proyecto integrador: tres modelos de bases de datos. Diseno,
+       desarrollo e integracion de tres modelos de bases de datos. Documento del proyecto disponible en el
+       espacio de trabajo. Universidad Politecnica de Chiapas, 2026.
+[2]    PostgreSQL Global Development Group. PostgreSQL Documentation. URL: https://www.postgresql.
+       org/docs/ (visitado 07-12-2026).
+[3]    MongoDB, Inc. MongoDB Manual. URL: https : / / www . mongodb . com / docs / manual/ (visitado
+       07-12-2026).
+[4]    Neo4j, Inc. Neo4j Documentation. URL: https://neo4j.com/docs/ (visitado 07-12-2026).
+[5]    Sebastián Ramírez. FastAPI Documentation. URL: https://fastapi.tiangolo.com/ (visitado 07-12-2026).
+[6]    Docker, Inc. Docker Compose Documentation. URL: https : / / docs . docker . com / compose/ (visitado
+       07-12-2026).
+[7]    OpenAPI Initiative. OpenAPI Specification. URL: https://spec.openapis.org/oas/latest.html (visitado
+       07-12-2026).
+[8]    Michael Jones, John Bradley y Nat Sakimura. JSON Web Token (JWT). IETF, 2015. URL: https :
+       //www.rfc-editor.org/rfc/rfc7519.
+[9]    Chris Richardson. Transactional Outbox. URL: https://microservices.io/patterns/data/transactional-
+       outbox.html (visitado 07-12-2026).
+
+
+
+
+                                                        25
+

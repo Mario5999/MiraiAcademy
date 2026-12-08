@@ -1,0 +1,46 @@
+\section{Aplicaci\'on e integraci\'on}
+Las ocho capturas corresponden al conjunto ficticio de demostraci\'on de Fase 5 y se conservan sin recortar. La bit\'acora reporta viewport m\'ovil de 390 px; algunas vistas de escritorio mostraron 15 px de desplazamiento horizontal. Por ello, las capturas documentan esos escenarios, no una afirmaci\'on de ausencia general de desbordamiento.
+
+\subsection{Entrega grupal y recuperaci\'on}
+El estudiante inicia sesi\'on, elige curso y actividad e indica coautores. El backend valida identidad, rol, inscripci\'on vigente, estado y fecha l\'imite de la actividad, adem\'as de comprobar que los coautores est\'an activos e inscritos en PostgreSQL. La entrega se guarda en MongoDB y se proyecta a Neo4j. Si falla la proyecci\'on, el estado de grafo de la entrega permite el reintento. La calificaci\'on oficial se guarda en PostgreSQL y se refleja en MongoDB mediante el flujo implementado.
+
+La evidencia hist\'orica de V2 usa datos ficticios: actividad UUID \url{677c844e-f12d-4241-a67b-c244e0e7d8e2}; estudiantes Ana \url{d41c1916-9b85-4aa9-9b92-c01f9729232b} y Bruno \url{98d521f6-4c43-432e-b7b4-ceb688c41877}; entrega Mongo \url{6b16f3e906506d91c3e82845}; notas 9.25 y 8.75. No se afirma que esos objetos sigan presentes. Fase 6 registr\'o 20 respuestas HTTP 201 y una verificaci\'on agregada de documentos y relaciones; no se conserv\'o un cuerpo HTTP individual por muestra. La bit\'acora del navegador documenta la entrega grupal y su visibilidad en la vista docente; no hay captura independiente del formulario de env\'io.
+
+\begin{figure}[!htbp]\centering\includegraphics[width=.86\textwidth]{figuras/secuencia_entrega.pdf}\caption{Secuencia de entrega grupal derivada de las rutas y servicios implementados.}\label{fig:entrega}\end{figure}
+
+Cuando la proyecci\'on de una inscripci\'on falla, PostgreSQL conserva el evento pendiente y el worker lo reintenta. La bit\'acora de Fase 4 registra la recuperaci\'on de la relaci\'on \texttt{INSCRITO\_EN} al restablecer Neo4j.
+\begin{figure}[!htbp]\centering\includegraphics[width=.82\textwidth]{figuras/secuencia_outbox.pdf}\caption{Recuperaci\'on de una proyecci\'on pendiente mediante Outbox.}\label{fig:outbox}\end{figure}
+\FloatBarrier
+
+\subsection{Estudiante: recomendaciones}
+La interfaz presenta cursos sugeridos a partir de intereses, temas y prerrequisitos. Las recomendaciones se verificaron en el escenario de demostraci\'on; no se midi\'o su precisi\'on con usuarios reales.
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{.67\textwidth}\centering\textbf{Escritorio}\par\vspace{2pt}\includegraphics[width=\linewidth]{figuras/estudiante-recomendaciones-1440.png}\end{minipage}\hfill
+\begin{minipage}[t]{.25\textwidth}\centering\textbf{M\'ovil, 390 px}\par\vspace{2pt}\includegraphics[width=\linewidth]{figuras/estudiante-recomendaciones-390.png}\end{minipage}
+\caption{Recomendaciones del estudiante en escritorio y m\'ovil. Datos ficticios de demostraci\'on.}\label{fig:estudiante-recomendaciones}
+\end{figure}
+\FloatBarrier
+
+\subsection{Profesor: cursos, entregas y colaboraci\'on}
+La vista docente re\'une sus cursos, las entregas grupales, su calificaci\'on y la tabla de colaboradores. La captura m\'ovil muestra el panel de entregas y calificaci\'on; no es una vista de la red de colaboraci\'on.
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{.67\textwidth}\centering\textbf{Cursos, escritorio}\par\vspace{2pt}\includegraphics[width=\linewidth]{figuras/profesor-cursos-1440.png}\end{minipage}\hfill
+\begin{minipage}[t]{.25\textwidth}\centering\textbf{Entregas y calificaci\'on, m\'ovil}\par\vspace{2pt}\includegraphics[width=\linewidth]{figuras/profesor-red-390.png}\end{minipage}
+\caption{Vistas docente de cursos en escritorio y de revisi\'on de entregas en viewport m\'ovil de 390 px.}\label{fig:profesor-cursos-movil}
+\end{figure}
+
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{.48\textwidth}\centering\textbf{Entregas, calificaci\'on de equipo y red}\par\vspace{2pt}\includegraphics[width=\linewidth]{figuras/profesor-red-1440.png}\end{minipage}\hfill
+\begin{minipage}[t]{.48\textwidth}\centering\textbf{Detalle de colaboraci\'on}\par\vspace{2pt}\includegraphics[width=\linewidth]{figuras/profesor-red-detalle-1440.png}\end{minipage}
+\caption{Paneles docentes de escritorio: revisi\'on y calificaci\'on de entregas grupales, y detalle de la red de colaboraci\'on.}\label{fig:profesor-red}
+\end{figure}
+\FloatBarrier
+
+\subsection{Administrador: temas}
+La interfaz permite consultar y administrar temas acad\'emicos. Las im\'agenes muestran la misma secci\'on en escritorio y en viewport m\'ovil; el desplazamiento horizontal visible en la captura m\'ovil se conserva como evidencia.
+\begin{figure}[!htbp]\centering
+\begin{minipage}[t]{.67\textwidth}\centering\textbf{Escritorio}\par\vspace{2pt}\includegraphics[width=\linewidth]{figuras/administrador-temas-1440.png}\end{minipage}\hfill
+\begin{minipage}[t]{.25\textwidth}\centering\textbf{M\'ovil, 390 px}\par\vspace{2pt}\includegraphics[width=\linewidth]{figuras/administrador-temas-390.png}\end{minipage}
+\caption{Administraci\'on de temas desde el rol administrador, en escritorio y m\'ovil. Datos ficticios de demostraci\'on.}\label{fig:administrador-temas}
+\end{figure}
+\FloatBarrier

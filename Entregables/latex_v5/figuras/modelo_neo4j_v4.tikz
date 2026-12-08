@@ -1,0 +1,21 @@
+\begin{tikzpicture}[>=Stealth,node distance=2.5cm,
+ vertex/.style={draw=teal!70!black,fill=green!6,rounded corners=8pt,minimum width=3cm,minimum height=1.1cm,align=center,font=\small},
+ edge/.style={-{Stealth[length=2.5mm]},draw=teal!70!black,thick},
+ symmetric/.style={{Stealth[length=2.5mm]}-{Stealth[length=2.5mm]},draw=teal!70!black,thick}]
+\node[font=\Large\bfseries,text=blue!55!black] at (6,3.5) {Relaciones Neo4j implementadas};
+\node[vertex] (student) at (0,1.3) {:Estudiante\\usuario\_id};
+\node[vertex] (course) at (4,1.3) {:Curso\\curso\_id, nombre, slug};
+\node[vertex] (topic) at (8,1.3) {:Tema\\tema\_id, slug};
+\node[vertex] (prof) at (0,-2) {:Profesor\\usuario\_id};
+\node[vertex] (studentA) at (3.2,-2) {:Estudiante A};
+\node[vertex] (studentB) at (6.5,-2) {:Estudiante B};
+\node[vertex] (advanced) at (8,-2) {:Tema\\tema\_id, slug};
+\draw[edge] (student) -- node[above]{INSCRITO\_EN} (course);
+\draw[edge] (course) -- node[above]{TRATA\_SOBRE} (topic);
+\draw[edge] (student.south) to[out=-65,in=-115,looseness=1.15] node[below]{INTERESADO\_EN} (topic.south);
+\draw[edge] (prof) -- node[below]{DOMINA\_TEMA} (advanced);
+\draw[edge] (topic) -- node[right]{PRERREQUISITO\_DE} (advanced);
+\draw[symmetric] (studentA) -- node[below]{COLABORO\_CON (par simetrico)} (studentB);
+\node[anchor=west,align=left,font=\small] at (-1,-3.3) {Estudiante->Curso; Curso->Tema; Estudiante->Tema; Profesor->Tema; Tema prerrequisito->Tema avanzado.};
+\node[anchor=west,align=left,font=\small] at (-1,-3.8) {COLABORO\_CON conecta estudiantes en pares; la consulta no depende de la orientacion interna de la relacion.};
+\end{tikzpicture}

@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1cm,y=1cm,entity/.style={draw=teal!65!black,rounded corners=2pt,fill=green!4,text width=4.85cm,minimum height=1.72cm,align=left,inner sep=3pt,font=\scriptsize}, bridge/.style={entity,fill=orange!10}]
+\node[font=\Large\bfseries,text=blue!55!black] at (8.55,1.55) {PostgreSQL: 12 tablas del DDL};
+\node[entity] at (0,0) {\textbf{rol}\\PK rol\_id; UNIQUE nombre; CHECK nombre};
+\node[entity] at (5.7,0) {\textbf{usuario}\\PK usuario\_id; FK rol\_id NOT NULL; correo NOT NULL; UNIQUE index LOWER(correo)};
+\node[entity] at (11.4,0) {\textbf{estudiante}\\PK/FK usuario\_id; nombre y apellido NOT NULL};
+\node[entity] at (17.1,0) {\textbf{profesor}\\PK/FK usuario\_id; nombre y apellido NOT NULL};
+\node[entity] at (0,-2.3) {\textbf{curso}\\PK curso\_id; FK creado\_por NOT NULL; UNIQUE slug; CHECK estado};
+\node[bridge] at (5.7,-2.3) {\textbf{profesor\_curso}\\PK/FK profesor\_id; PK/FK curso\_id};
+\node[entity] at (11.4,-2.3) {\textbf{tema}\\PK tema\_id; UNIQUE slug; descripcion opcional};
+\node[bridge] at (17.1,-2.3) {\textbf{curso\_tema}\\PK/FK curso\_id; PK/FK tema\_id};
+\node[bridge] at (0,-4.6) {\textbf{inscripcion}\\PK inscripcion\_id; FK estudiante y curso NOT NULL; UNIQUE (estudiante, curso); CHECK estado};
+\node[entity] at (5.7,-4.6) {\textbf{actividad}\\PK actividad\_id; FK curso y creado\_por NOT NULL; CHECK ponderacion 0--100 y estado};
+\node[entity] at (11.4,-4.6) {\textbf{calificacion}\\PK calificacion\_id; FK estudiante, actividad, evaluador; UNIQUE pareja; CHECK nota 0--10; entrega\_id opcional};
+\node[entity] at (17.1,-4.6) {\textbf{outbox\_evento}\\PK evento\_id; payload JSONB; CHECK estado/intentos; indice parcial de pendientes; sin FK};
+\node[draw=blue!45!black,rounded corners=2pt,fill=blue!3,text width=21.7cm,align=left,inner sep=5pt,font=\scriptsize] at (8.55,-7.65) {\textbf{Cardinalidades y opcionalidad (min..max; cada fila corresponde a FK del DDL)}\\
+rol 1 -- 0..N usuario; usuario 1 -- 0..1 estudiante; usuario 1 -- 0..1 profesor.\\
+profesor 1 -- 0..N curso (creador); profesor 1 -- 0..N profesor\_curso; curso 1 -- 0..N profesor\_curso.\\
+curso 1 -- 0..N curso\_tema; tema 1 -- 0..N curso\_tema; curso 1 -- 0..N inscripcion; estudiante 1 -- 0..N inscripcion.\\
+curso 1 -- 0..N actividad; profesor 1 -- 0..N actividad (creador); estudiante 1 -- 0..N calificacion.\\
+actividad 1 -- 0..N calificacion; profesor 1 -- 0..N calificacion (evaluador). En cada FK NOT NULL, el registro hijo requiere exactamente un padre.\\
+N:M: profesor--curso mediante profesor\_curso; curso--tema mediante curso\_tema; estudiante--curso mediante inscripcion.\\
+calificacion.entrega\_id referencia un ObjectId de MongoDB y outbox\_evento.entidad\_id es polimorfico: ambos son referencias logicas, no FK SQL.};
+\end{tikzpicture}

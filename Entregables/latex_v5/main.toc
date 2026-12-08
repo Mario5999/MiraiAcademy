@@ -1,0 +1,61 @@
+\babel@toc {spanish}{}\relax 
+\contentsline {section}{Resumen}{1}{Doc-Start}%
+\contentsline {section}{\numberline {1}Propuesta de aplicación}{3}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Contexto y problemática}{3}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Objetivos y alcance}{3}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Usuarios y necesidades}{3}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}Criterios de aceptación de la propuesta}{3}{subsection.1.4}%
+\contentsline {section}{\numberline {2}Modelado de datos}{5}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Modelo conceptual común}{5}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Modelo relacional}{5}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Modelo documental}{7}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Modelo de grafos}{7}{subsection.2.4}%
+\contentsline {subsection}{\numberline {2.5}Reglas de integridad}{8}{subsection.2.5}%
+\contentsline {section}{\numberline {3}Arquitectura y selecci\'on tecnol\'ogica}{8}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Arquitectura general}{8}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Autoridad por dato y consistencia}{8}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}Recuperación mediante Outbox}{10}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Seleccion de motores}{10}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Implementación de las tres bases}{11}{section.4}%
+\contentsline {subsection}{\numberline {4.1}PostgreSQL}{11}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}MongoDB}{11}{subsection.4.2}%
+\contentsline {subsection}{\numberline {4.3}Neo4j}{11}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.4}Carga inicial y estado posterior}{12}{subsection.4.4}%
+\contentsline {section}{\numberline {5}Catálogo de operaciones y consultas}{12}{section.5}%
+\contentsline {section}{\numberline {6}Backend y API REST}{13}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Arquitectura del backend}{13}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Catálogo de endpoints}{13}{subsection.6.2}%
+\contentsline {section}{\numberline {7}Aplicaci\'on e integraci\'on}{14}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Entrega grupal y recuperaci\'on}{14}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Estudiante: recomendaciones}{16}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Profesor: cursos, entregas y colaboraci\'on}{16}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}Administrador: temas}{18}{subsection.7.4}%
+\contentsline {section}{\numberline {8}Pruebas, documentación y despliegue}{18}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Entorno y procedencia de resultados}{18}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Cobertura de pruebas}{18}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Rendimiento y latencia}{19}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}Recuperación y consistencia}{20}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Despliegue y reproducci\'on}{20}{subsection.8.5}%
+\contentsline {section}{\numberline {9}Conclusiones y continuidad}{21}{section.9}%
+\contentsline {section}{Anexo A. Trazabilidad de los ocho entregables}{21}{section.9}%
+\contentsline {section}{Anexo B. Repositorio y procedimiento de ejecuci\'on}{21}{table.8}%
+\contentsline {paragraph}{Repositorio.}{21}{paragraph*.1}%
+\contentsline {paragraph}{Requisitos locales.}{22}{paragraph*.2}%
+\contentsline {paragraph}{1. Clonar y preparar configuraci\'on.}{22}{paragraph*.3}%
+\contentsline {paragraph}{2. Iniciar los motores y verificar el esquema.}{22}{paragraph*.4}%
+\contentsline {paragraph}{3. Instalar dependencias e iniciar la API.}{22}{paragraph*.5}%
+\contentsline {paragraph}{4. Datos de demostraci\'on (opcional).}{22}{paragraph*.6}%
+\contentsline {paragraph}{5. Detener la ejecuci\'on.}{23}{paragraph*.7}%
+\contentsline {section}{Anexo C. Cat\'alogo de consultas y operaciones verificadas}{23}{lstnumber.-5.1}%
+\contentsline {paragraph}{S01 -- Cat\'alogo publicado.}{23}{paragraph*.8}%
+\contentsline {paragraph}{S02 -- Inscripci\'on idempotente.}{23}{paragraph*.9}%
+\contentsline {paragraph}{S03 -- Reclamo de Outbox.}{24}{paragraph*.10}%
+\contentsline {paragraph}{D01 -- Materiales activos del curso.}{24}{paragraph*.11}%
+\contentsline {paragraph}{D02 -- Entregas del curso.}{24}{paragraph*.12}%
+\contentsline {paragraph}{D03 -- Documentos pendientes de proyecci\'on.}{25}{paragraph*.13}%
+\contentsline {paragraph}{Q01 -- Recomendaciones.}{25}{paragraph*.14}%
+\contentsline {paragraph}{Q02 -- Proyecci\'on de coautor\'ia.}{26}{paragraph*.15}%
+\contentsline {paragraph}{Q03 -- Prevenci\'on de ciclos.}{26}{paragraph*.16}%
+\contentsline {paragraph}{O01 -- Entrega grupal.}{26}{paragraph*.17}%
+\contentsline {paragraph}{O02 -- Recuperaci\'on.}{26}{paragraph*.18}%
+\contentsline {section}{Referencias bibliográficas}{27}{paragraph*.18}%

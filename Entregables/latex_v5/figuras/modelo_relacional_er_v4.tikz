@@ -1,0 +1,38 @@
+\pgfdeclarelayer{bg}\pgfsetlayers{bg,main}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+ entity/.style={draw=teal!70!black,rounded corners=2pt,fill=green!5,text width=3.55cm,minimum height=1.55cm,align=left,inner sep=4pt,font=\scriptsize},
+ bridge/.style={entity,fill=orange!9}, rel/.style={-{Stealth[length=2mm]},draw=teal!70!black,thin}, every node/.style={font=\footnotesize}]
+% Header
+\node[font=\Large\bfseries,text=blue!55!black] at (7.1,10.25) {Modelo relacional PostgreSQL: 12 tablas, PK y FK};
+% Entities (DDL names, key columns and relevant constraints)
+\node[entity] (rol) at (0,8) {\textbf{rol}\\PK \texttt{rol\_id}\\UNIQUE nombre; CHECK rol};
+\node[entity] (usuario) at (4.7,8) {\textbf{usuario}\\PK \texttt{usuario\_id}\\FK \texttt{rol\_id}\\UNIQUE index LOWER(correo)};
+\node[entity] (estudiante) at (9.4,9) {\textbf{estudiante}\\PK/FK \texttt{usuario\_id}\\nombre, apellido};
+\node[entity] (profesor) at (9.4,6.1) {\textbf{profesor}\\PK/FK \texttt{usuario\_id}\\nombre, apellido};
+\node[entity] (curso) at (4.7,3.8) {\textbf{curso}\\PK \texttt{curso\_id}\\FK \texttt{creado\_por} -> profesor\\UNIQUE slug; CHECK estado};
+\node[bridge] (profcurso) at (9.4,3.8) {\textbf{profesor\_curso}\\PK/FK \texttt{profesor\_id}\\PK/FK \texttt{curso\_id}};
+\node[entity] (tema) at (14.1,9) {\textbf{tema}\\PK \texttt{tema\_id}\\UNIQUE slug};
+\node[bridge] (cursotema) at (14.1,3.8) {\textbf{curso\_tema}\\PK/FK \texttt{curso\_id}\\PK/FK \texttt{tema\_id}};
+\node[bridge] (inscripcion) at (0,0) {\textbf{inscripcion}\\PK \texttt{inscripcion\_id}\\FK estudiante, curso\\UNIQUE estudiante + curso};
+\node[entity] (actividad) at (4.7,0) {\textbf{actividad}\\PK \texttt{actividad\_id}\\FK curso, creado\_por\\CHECK ponderacion 0..100};
+\node[bridge] (calificacion) at (9.4,0) {\textbf{calificacion}\\PK \texttt{calificacion\_id}\\FK estudiante, actividad, evaluador\\CHECK nota 0..10; UNIQUE pareja\\entrega\_id -> Mongo (logica)};
+\node[entity] (outbox) at (14.1,0) {\textbf{outbox\_evento}\\PK \texttt{evento\_id}\\entidad\_id polimorfico; sin FK\\payload JSONB; indice parcial pendiente};
+% Cardinalities are labeled on the principal FK paths.
+\begin{pgfonlayer}{bg}
+\draw[rel] (rol.east) -- node[above]{1:N} (usuario.west);
+\draw[rel] (usuario.north east) -- node[above right]{1:1} (estudiante.north west);
+\draw[rel] (usuario.south east) -- node[below right]{1:1} (profesor.north west);
+\draw[rel] (profesor.south west) -- node[left]{1:N} (curso.north west);
+\draw[rel] (curso.east) -- node[above]{1:N} (profcurso.west);
+\draw[rel] (profesor.south east) -- ++(.5,-.65) -| node[pos=.8,right]{1:N} (profcurso.north);
+\draw[rel] (curso.north east) -- ++(.5,.45) -| node[pos=.8,above]{1:N} (cursotema.west);
+\draw[rel] (tema.south) -- node[right]{1:N} (cursotema.north);
+\draw[rel] (estudiante.south west) -- ++(-.45,-.5) |- node[pos=.8,left]{1:N} (inscripcion.north);
+\draw[rel] (curso.south west) -- ++(-.5,-.55) |- node[pos=.8,above]{1:N} (inscripcion.east);
+\draw[rel] (curso.south) -- node[right]{1:N} (actividad.north);
+\draw[rel] (estudiante.south east) -- ++(.45,-.55) |- node[pos=.8,right]{1:N} (calificacion.north);
+\draw[rel] (actividad.south east) -- ++(.45,-.45) |- node[pos=.8,above]{1:N} (calificacion.west);
+\end{pgfonlayer}
+\node[anchor=west,align=left,font=\scriptsize] at (0,-2.35) {Asociaciones N:M: profesor--curso mediante \texttt{profesor\_curso}; curso--tema mediante \texttt{curso\_tema}; estudiante--curso mediante \texttt{inscripcion}.};
+\node[anchor=west,align=left,font=\scriptsize] at (0,-2.85) {\texttt{calificacion.entrega\_id} es referencia logica a MongoDB; \texttt{outbox\_evento.entidad\_id} es UUID polimorfico; no son FK SQL.};
+\end{tikzpicture}

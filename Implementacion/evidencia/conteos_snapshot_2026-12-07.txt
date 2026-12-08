@@ -1,0 +1,30 @@
+Mirai Academy - conteo puntual de datos (solo lectura)
+Fecha: 2026-12-07
+Alcance: consulta del entorno local existente. No se modificaron filas, documentos, nodos ni volumenes.
+
+PostgreSQL, esquema miraiacademy (12 tablas):
+actividad=1
+calificacion=2
+curso=2
+curso_tema=2
+estudiante=4
+inscripcion=4
+outbox_evento=9
+profesor=2
+profesor_curso=2
+rol=3
+tema=3
+usuario=7
+TOTAL=41
+
+MongoDB, miraiacademy:
+materiales=2
+actividades=1
+entregas=1
+TOTAL=4 documentos
+
+Neo4j:
+nodos=11 (Curso=2, Estudiante=4, Profesor=2, Tema=3)
+relaciones=13 (COLABORO_CON=1, DOMINA_TEMA=2, INSCRITO_EN=4, INTERESADO_EN=3, PRERREQUISITO_DE=1, TRATA_SOBRE=2)
+
+Consulta mediante SELECT en transaccion PostgreSQL de solo lectura, count_documents de Mongo y MATCH/COUNT de Neo4j. El conteo refleja la muestra ficticia local en esta fecha; no es dato permanente ni incluye los volumenes aislados de reconstruccion.
